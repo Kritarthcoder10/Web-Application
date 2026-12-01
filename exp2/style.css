@@ -1,0 +1,131 @@
+/* ==========================================================
+   Exp 2 — CodeNest: small custom layer on top of Bootstrap 5.3
+   Bootstrap handles layout + components; this file only sets
+   the brand colours, fonts and a few decorative details.
+   ========================================================== */
+
+:root {
+  --cn-primary: #0f9d8a;        /* teal */
+  --cn-primary-dark: #0b7f70;
+  --cn-ink: #0f172a;
+  --cn-soft: #f3f7f6;
+  --cn-line: #e2e8f0;
+  --cn-shadow: 0 10px 30px rgba(15, 23, 42, .07);
+
+  --bs-body-font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  --bs-body-color: #1e293b;
+  --bs-link-color-rgb: 15, 157, 138;
+  --bs-border-radius: 12px;
+  --bs-border-radius-lg: 16px;
+}
+
+html { scroll-padding-top: 110px; }   /* keep section titles clear of the sticky header */
+.text-cn { color: var(--cn-primary); }
+
+/* ---------- Student / lab info bar ---------- */
+.lab-bar { background: var(--cn-ink); color: rgba(255, 255, 255, .8); font-size: .85rem; }
+.lab-bar strong { color: #fff; }
+.lab-bar .sep { opacity: .4; margin-inline: .5rem; }
+
+/* ---------- Brand button ---------- */
+.btn-cn {
+  --bs-btn-bg: var(--cn-primary);
+  --bs-btn-border-color: var(--cn-primary);
+  --bs-btn-color: #fff;
+  --bs-btn-hover-bg: var(--cn-primary-dark);
+  --bs-btn-hover-border-color: var(--cn-primary-dark);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: var(--cn-primary-dark);
+  --bs-btn-active-color: #fff;
+  --bs-btn-focus-shadow-rgb: 15, 157, 138;
+  font-weight: 600;
+}
+
+/* ---------- Navbar ---------- */
+.cn-nav { background: rgba(255, 255, 255, .95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--cn-line); }
+.cn-nav .nav-link { font-weight: 500; color: #334155; }
+.cn-nav .nav-link:hover, .cn-nav .nav-link.active { color: var(--cn-primary); }
+.cn-logo {
+  display: inline-grid; place-items: center; width: 34px; height: 34px;
+  background: var(--cn-primary); color: #fff; border-radius: 9px;
+}
+
+/* ---------- Hero ---------- */
+.cn-hero { background: radial-gradient(circle at 90% 10%, rgba(15, 157, 138, .12), transparent 45%), #fff; }
+.cn-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px;
+  font-size: .85rem; font-weight: 600; color: var(--cn-primary-dark);
+  background: rgba(15, 157, 138, .1); border-radius: 999px;
+}
+.cn-display { font-size: clamp(2.3rem, 5vw, 3.6rem); font-weight: 800; line-height: 1.1; letter-spacing: -.02em; color: var(--cn-ink); }
+
+/* Code editor mock */
+.cn-editor { background: #0f172a; border-radius: 16px; box-shadow: 0 24px 50px rgba(15, 23, 42, .25); overflow: hidden; }
+.cn-editor-bar { display: flex; align-items: center; gap: 6px; padding: 12px 16px; background: #1e293b; color: #94a3b8; }
+.cn-editor-bar .dot { width: 11px; height: 11px; border-radius: 50%; }
+.dot.r { background: #f87171; } .dot.y { background: #fbbf24; } .dot.g { background: #34d399; }
+.cn-code {
+  margin: 0; padding: 20px 22px; color: #e2e8f0;
+  font: 14px/1.7 "JetBrains Mono", Consolas, monospace; white-space: pre; overflow-x: auto;
+}
+.cn-code .k { color: #c084fc; } .cn-code .f { color: #5eead4; } .cn-code .c { color: #64748b; }
+
+/* Stats */
+.cn-stat { padding: 18px 12px; background: #fff; border: 1px solid var(--cn-line); border-radius: 14px; }
+.cn-stat strong { display: block; font-size: 1.6rem; font-weight: 800; color: var(--cn-ink); }
+.cn-stat span { font-size: .85rem; color: #64748b; }
+
+/* ---------- Section headings ---------- */
+.cn-kicker { margin-bottom: .3rem; font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--cn-primary); }
+.cn-h2 { font-size: clamp(1.7rem, 3.2vw, 2.3rem); font-weight: 800; color: var(--cn-ink); }
+.cn-soft { background: var(--cn-soft); }
+
+/* ---------- Features ---------- */
+.cn-feature {
+  height: 100%; padding: 26px; background: #fff;
+  border: 1px solid var(--cn-line); border-radius: 16px;
+  transition: transform .2s, box-shadow .2s;
+}
+.cn-feature:hover { transform: translateY(-4px); box-shadow: var(--cn-shadow); }
+.cn-feature i {
+  display: inline-grid; place-items: center; width: 46px; height: 46px; margin-bottom: 14px;
+  font-size: 1.3rem; color: var(--cn-primary); background: rgba(15, 157, 138, .1); border-radius: 12px;
+}
+.cn-feature p { margin: 0; color: #64748b; }
+
+/* ---------- Pricing ---------- */
+.cn-plan { position: relative; border: 1px solid var(--cn-line); box-shadow: var(--cn-shadow); }
+.cn-plan-pop { border: 2px solid var(--cn-primary); }
+@media (min-width: 992px) { .cn-plan-pop { transform: translateY(-10px); } }
+.cn-pop-tag {
+  position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+  padding: 4px 14px; font-size: .78rem; font-weight: 700; white-space: nowrap;
+  color: #fff; background: var(--cn-primary); border-radius: 999px;
+}
+.cn-price { margin: .4rem 0 1rem; font-size: 2.4rem; font-weight: 800; color: var(--cn-ink); }
+.cn-price span { font-size: .95rem; font-weight: 500; color: #64748b; }
+.cn-checks li { padding: 5px 0; }
+.cn-checks li::before { content: "\F26E"; font-family: "bootstrap-icons"; margin-right: 8px; color: var(--cn-primary); }
+
+/* ---------- Reviews carousel ---------- */
+.cn-carousel { max-width: 820px; margin: 0 auto; background: var(--cn-ink); border-radius: 20px; }
+.cn-quote { margin: 0; padding: 48px 72px 64px; text-align: center; color: #fff; }
+.cn-quote p { font-size: clamp(1.15rem, 2.2vw, 1.5rem); font-weight: 600; line-height: 1.45; }
+.cn-quote footer { margin-top: .8rem; color: #94a3b8; font-size: .9rem; }
+
+/* ---------- CTA + footer ---------- */
+.cn-cta { background: linear-gradient(120deg, var(--cn-primary-dark), var(--cn-primary)); border-radius: 20px; }
+.cn-footer { background: var(--cn-ink); color: #fff; }
+
+/* ---------- Modal ---------- */
+.cn-modal { border: 0; box-shadow: 0 24px 60px rgba(0, 0, 0, .2); }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 575.98px) {
+  .cn-quote { padding: 36px 40px 56px; }
+  .cn-code { font-size: 12.5px; padding: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="CodeNest — daily DSA practice and mock interviews for college students." />
+  <title>CodeNest — Crack your first tech interview</title>
+
+  <!-- Bootstrap 5.3 CSS + Bootstrap Icons (CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <!-- Small custom layer on top of Bootstrap -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===================== HEADER: student bar + navbar (sticky) ===================== -->
+  <div class="sticky-top">
+    <div class="lab-bar">
+      <div class="container d-flex flex-wrap justify-content-between align-items-center gap-1 py-2">
+        <span><i class="bi bi-person-badge me-1"></i><strong>Kritarth Sharma</strong><span class="sep">|</span>B.Tech CSE, JECRC University</span>
+        <span class="d-none d-md-inline">Experiment 2 · Bootstrap Landing Page</span>
+      </div>
+    </div>
+
+    <nav id="mainNav" class="navbar navbar-expand-lg cn-nav">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="#home">
+          <span class="cn-logo" aria-hidden="true"><i class="bi bi-braces"></i></span>
+          <span class="fw-bold">CodeNest</span>
+        </a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navLinks"
+                aria-controls="navLinks" aria-expanded="false" aria-label="Toggle navigation">
+          <i class="bi bi-list fs-2"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="navLinks">
+          <ul class="navbar-nav mx-auto gap-lg-2">
+            <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+            <li class="nav-item"><a class="nav-link" href="#pricing">Pricing</a></li>
+            <li class="nav-item"><a class="nav-link" href="#reviews">Reviews</a></li>
+            <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+          </ul>
+          <button class="btn btn-cn rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#signupModal">Join free</button>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <main>
+    <!-- ===================== HERO ===================== -->
+    <header id="home" class="cn-hero">
+      <div class="container py-5">
+        <div class="row align-items-center g-4 g-lg-5 py-lg-4">
+          <div class="col-lg-6">
+            <span class="cn-pill mb-3"><i class="bi bi-lightning-charge-fill"></i> 2,500+ students practising daily</span>
+            <h1 class="cn-display mb-3">Crack your first <span class="text-cn">tech interview.</span></h1>
+            <p class="lead text-secondary mb-4">
+              One DSA problem a day, weekly mock interviews with seniors, and a clear
+              roadmap from arrays to system design — built for college students.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+              <button class="btn btn-cn btn-lg rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#signupModal">
+                Start practising <i class="bi bi-arrow-right"></i>
+              </button>
+              <a href="#features" class="btn btn-outline-secondary btn-lg rounded-pill px-4">See features</a>
+            </div>
+          </div>
+
+          <!-- Code-editor mock built with HTML + CSS only -->
+          <div class="col-lg-6">
+            <div class="cn-editor" aria-label="Example problem: Two Sum, solved in JavaScript">
+              <div class="cn-editor-bar">
+                <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+                <span class="ms-2 small">two-sum.js</span>
+                <span class="badge text-bg-success ms-auto">Accepted</span>
+              </div>
+<pre class="cn-code"><code><span class="k">function</span> <span class="f">twoSum</span>(nums, target) {
+  <span class="k">const</span> seen = <span class="k">new</span> Map();
+  <span class="k">for</span> (<span class="k">let</span> i = 0; i &lt; nums.length; i++) {
+    <span class="k">const</span> need = target - nums[i];
+    <span class="k">if</span> (seen.has(need)) <span class="k">return</span> [seen.get(need), i];
+    seen.set(nums[i], i);
+  }
+}
+<span class="c">// Runtime 52 ms · beats 94% · O(n)</span></code></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="row text-center g-3 mt-4">
+          <div class="col-6 col-md-3"><div class="cn-stat"><strong>600+</strong><span>curated problems</span></div></div>
+          <div class="col-6 col-md-3"><div class="cn-stat"><strong>40</strong><span>senior mentors</span></div></div>
+          <div class="col-6 col-md-3"><div class="cn-stat"><strong>1,100+</strong><span>mock interviews</span></div></div>
+          <div class="col-6 col-md-3"><div class="cn-stat"><strong>4.8★</strong><span>student rating</span></div></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===================== FEATURES (grid of cards) ===================== -->
+    <section id="features" class="py-5">
+      <div class="container">
+        <div class="text-center mb-5">
+          <p class="cn-kicker">Features</p>
+          <h2 class="cn-h2">Everything you need to get placement-ready</h2>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4"><div class="cn-feature"><i class="bi bi-calendar-check"></i><h3 class="h5">Daily problem</h3><p>One hand-picked question every morning, sorted by topic and difficulty.</p></div></div>
+          <div class="col-md-6 col-lg-4"><div class="cn-feature"><i class="bi bi-people"></i><h3 class="h5">Mock interviews</h3><p>45-minute live sessions with seniors placed at product companies.</p></div></div>
+          <div class="col-md-6 col-lg-4"><div class="cn-feature"><i class="bi bi-signpost-split"></i><h3 class="h5">Guided roadmap</h3><p>Arrays → trees → graphs → DP, with checkpoints so you never feel lost.</p></div></div>
+          <div class="col-md-6 col-lg-4"><div class="cn-feature"><i class="bi bi-robot"></i><h3 class="h5">AI hints</h3><p>Stuck? Get a nudge, not the answer — the hint explains the idea only.</p></div></div>
+          <div class="col-md-6 col-lg-4"><div class="cn-feature"><i class="bi bi-trophy"></i><h3 class="h5">Weekly contests</h3><p>Sunday contests with a campus leaderboard to keep the streak alive.</p></div></div>
+          <div class="col-md-6 col-lg-4"><div class="cn-feature"><i class="bi bi-file-earmark-person"></i><h3 class="h5">Resume review</h3><p>Line-by-line feedback on your resume before placement season.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PRICING (cards) ===================== -->
+    <section id="pricing" class="py-5 cn-soft">
+      <div class="container">
+        <div class="text-center mb-5">
+          <p class="cn-kicker">Pricing</p>
+          <h2 class="cn-h2">Simple plans for students</h2>
+        </div>
+        <div class="row g-4 justify-content-center">
+          <div class="col-md-6 col-lg-4">
+            <div class="card cn-plan h-100"><div class="card-body p-4 d-flex flex-column">
+              <h3 class="h5">Starter</h3>
+              <p class="cn-price">₹0<span>/forever</span></p>
+              <ul class="list-unstyled cn-checks mb-4"><li>Daily problem</li><li>Basic roadmap</li><li>Weekly contests</li></ul>
+              <button class="btn btn-outline-secondary rounded-pill mt-auto" data-bs-toggle="modal" data-bs-target="#signupModal" data-plan="starter">Start free</button>
+            </div></div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card cn-plan cn-plan-pop h-100">
+              <span class="cn-pop-tag">Most popular</span>
+              <div class="card-body p-4 d-flex flex-column">
+                <h3 class="h5">Pro</h3>
+                <p class="cn-price">₹199<span>/month</span></p>
+                <ul class="list-unstyled cn-checks mb-4"><li>Everything in Starter</li><li>AI hints &amp; full solutions</li><li>2 mock interviews / month</li></ul>
+                <button class="btn btn-cn rounded-pill mt-auto" data-bs-toggle="modal" data-bs-target="#signupModal" data-plan="pro">Go Pro</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card cn-plan h-100"><div class="card-body p-4 d-flex flex-column">
+              <h3 class="h5">Placement Pack</h3>
+              <p class="cn-price">₹999<span>/semester</span></p>
+              <ul class="list-unstyled cn-checks mb-4"><li>Everything in Pro</li><li>Unlimited mock interviews</li><li>Resume review</li></ul>
+              <button class="btn btn-outline-secondary rounded-pill mt-auto" data-bs-toggle="modal" data-bs-target="#signupModal" data-plan="pack">Get the pack</button>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== REVIEWS (carousel) ===================== -->
+    <section id="reviews" class="py-5">
+      <div class="container">
+        <div class="text-center mb-4">
+          <p class="cn-kicker">Reviews</p>
+          <h2 class="cn-h2">What students say</h2>
+        </div>
+        <div id="reviewCarousel" class="carousel slide cn-carousel" data-bs-ride="carousel" data-bs-interval="5000">
+          <div class="carousel-indicators">
+            <button type="button" data-bs-target="#reviewCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Review 1"></button>
+            <button type="button" data-bs-target="#reviewCarousel" data-bs-slide-to="1" aria-label="Review 2"></button>
+            <button type="button" data-bs-target="#reviewCarousel" data-bs-slide-to="2" aria-label="Review 3"></button>
+          </div>
+          <div class="carousel-inner">
+            <div class="carousel-item active"><blockquote class="cn-quote"><p>"The daily problem habit took me from 20 to 200 solved in one semester."</p><footer>Ananya R. · 3rd year CSE</footer></blockquote></div>
+            <div class="carousel-item"><blockquote class="cn-quote"><p>"Two mock interviews with a senior fixed my nervousness before the real one."</p><footer>Rohit K. · 4th year IT</footer></blockquote></div>
+            <div class="carousel-item"><blockquote class="cn-quote"><p>"AI hints are perfect — they push you in the right direction without spoiling it."</p><footer>Sneha P. · 2nd year CSE</footer></blockquote></div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#reviewCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span><span class="visually-hidden">Previous review</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#reviewCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span><span class="visually-hidden">Next review</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FAQ (accordion) ===================== -->
+    <section id="faq" class="py-5 cn-soft">
+      <div class="container" style="max-width: 800px;">
+        <div class="text-center mb-4">
+          <p class="cn-kicker">FAQ</p>
+          <h2 class="cn-h2">Common questions</h2>
+        </div>
+        <div class="accordion" id="faqAcc">
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#q1" aria-expanded="true" aria-controls="q1">Which languages can I use?</button></h3>
+            <div id="q1" class="accordion-collapse collapse show" data-bs-parent="#faqAcc"><div class="accordion-body">C++, Java, Python and JavaScript are supported in the online editor.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q2" aria-expanded="false" aria-controls="q2">Is the free plan really free?</button></h3>
+            <div id="q2" class="accordion-collapse collapse" data-bs-parent="#faqAcc"><div class="accordion-body">Yes. The daily problem, the basic roadmap and weekly contests stay free forever.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q3" aria-expanded="false" aria-controls="q3">Who takes the mock interviews?</button></h3>
+            <div id="q3" class="accordion-collapse collapse" data-bs-parent="#faqAcc"><div class="accordion-body">Verified seniors and alumni who cleared interviews at product-based companies.</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CTA ===================== -->
+    <section class="container my-5">
+      <div class="cn-cta p-4 p-lg-5 text-center text-lg-start">
+        <div class="row align-items-center g-3">
+          <div class="col-lg-8">
+            <h2 class="cn-h2 text-white mb-1">Start your streak today.</h2>
+            <p class="mb-0 text-white-50">Free forever plan — no card needed.</p>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <button class="btn btn-light btn-lg rounded-pill px-4 fw-semibold" data-bs-toggle="modal" data-bs-target="#signupModal">Create free account</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="cn-footer py-4">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 small">
+      <span><i class="bi bi-braces me-1"></i><strong>CodeNest</strong> · Designed &amp; developed by Kritarth Sharma</span>
+      <span class="text-white-50">Web Development using AI Lab · Experiment 2</span>
+    </div>
+  </footer>
+
+  <!-- ===================== SIGN-UP MODAL with Bootstrap form validation ===================== -->
+  <div class="modal fade" id="signupModal" tabindex="-1" aria-labelledby="signupTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content cn-modal">
+        <div class="modal-header border-0 pb-0">
+          <h2 class="modal-title h4" id="signupTitle">Create your account</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="signupForm" class="needs-validation" novalidate>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label for="suName" class="form-label">Full name</label>
+              <input type="text" class="form-control" id="suName" required minlength="2" />
+              <div class="invalid-feedback">Please enter your name.</div>
+            </div>
+            <div class="mb-3">
+              <label for="suEmail" class="form-label">College email</label>
+              <input type="email" class="form-control" id="suEmail" required />
+              <div class="invalid-feedback">Enter a valid email address.</div>
+            </div>
+            <div class="mb-3">
+              <label for="suYear" class="form-label">Year of study</label>
+              <select class="form-select" id="suYear" required>
+                <option value="">Choose…</option>
+                <option>1st year</option><option>2nd year</option><option>3rd year</option><option>4th year</option>
+              </select>
+              <div class="invalid-feedback">Select your year.</div>
+            </div>
+            <fieldset class="mb-2">
+              <legend class="form-label fs-6">Plan</legend>
+              <div class="d-flex flex-wrap gap-2">
+                <input type="radio" class="btn-check" name="plan" id="pStarter" value="starter" />
+                <label class="btn btn-outline-secondary rounded-pill" for="pStarter">Starter</label>
+                <input type="radio" class="btn-check" name="plan" id="pPro" value="pro" />
+                <label class="btn btn-outline-secondary rounded-pill" for="pPro">Pro</label>
+                <input type="radio" class="btn-check" name="plan" id="pPack" value="pack" />
+                <label class="btn btn-outline-secondary rounded-pill" for="pPack">Placement Pack</label>
+              </div>
+              <div class="invalid-feedback cn-plan-error">Choose a plan.</div>
+            </fieldset>
+          </div>
+          <div class="modal-footer border-0 pt-0">
+            <button type="submit" class="btn btn-cn rounded-pill w-100 py-2">Create account</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success toast -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="okToast" class="toast align-items-center text-bg-success border-0" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body" id="okToastBody">Account created!</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS bundle (includes Popper) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
