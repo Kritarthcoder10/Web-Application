@@ -9,8 +9,8 @@ experiment number.
 
 | What | Where |
 |---|---|
-| Lab portal (Exp 1–4, static) | _Vercel URL — added after first deploy_ |
-| Exp 12 PixelMuse (Node.js + AI) | _Render URL — added after first deploy_ |
+| Lab portal (Exp 1–4, static) | https://kritarth-webdev-lab.vercel.app |
+| Exp 12 PixelMuse (Node.js + AI) | https://pixelmuse-kritarth.onrender.com |
 
 ## Experiments
 

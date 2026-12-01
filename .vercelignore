@@ -1,0 +1,8 @@
+# Upload ONLY what the static portal needs (allow-list)
+/*
+!/exp1
+!/exp2
+!/exp3
+!/exp4
+!/scripts
+!/vercel.json

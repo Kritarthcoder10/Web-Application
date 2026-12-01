@@ -27,12 +27,15 @@ Kritarth Sharma · B.Tech CSE, JECRC University
 
 ## Deployment checklist
 
-**Vercel (lab portal)**
-1. vercel.com → Add New → Project → Import the GitHub repo.
-2. Framework preset: *Other*. Root directory: repo root. Vercel reads `vercel.json` (build command + `dist/`).
-3. Deploy. Every push to `main` redeploys; every pull request gets a preview URL.
+**Vercel (lab portal)** — live at https://kritarth-webdev-lab.vercel.app
+1. `vercel login` (browser sign-in).
+2. `node scripts/build-static.mjs` builds `dist/` (Exp 1–4 + portal page).
+3. `cd dist; vercel link --project kritarth-webdev-lab; vercel deploy --prod`.
+   (Deploying from the repo root made the Vercel CLI auto-detect `render.yaml` as a second
+   "service" and refuse the top-level build settings, so the built `dist/` folder is deployed.)
+4. Optional: Project → Settings → Git → connect the repo with Root Directory `./` for automatic deploys.
 
-**Render (PixelMuse)**
+**Render (PixelMuse)** — live at https://pixelmuse-kritarth.onrender.com
 1. render.com → New → Blueprint → pick the repo. Render reads `render.yaml`.
 2. Optional environment variables (Render dashboard → Environment): `GEMINI_API_KEY` (AI captions), `POLLINATIONS_KEY` (higher image limits).
 3. Deploy. Render calls `/api/health`; the service turns "Live" when it answers 200.
