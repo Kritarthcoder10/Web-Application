@@ -1,4 +1,4 @@
-# Render Blueprint — deploys Exp 12 (PixelMuse) as a Node.js web service.
+# Render Blueprint — deploys Exp 12 (PixelMuse) and Exp 15 (StudyHub AI) as Node.js web services.
 # Render dashboard → New → Blueprint → pick this GitHub repo.
 services:
   - type: web
@@ -17,4 +17,29 @@ services:
       - key: GEMINI_API_KEY
         sync: false
       - key: POLLINATIONS_KEY
+        sync: false
+
+  - type: web
+    name: studyhub-kritarth
+    runtime: node
+    plan: free
+    rootDir: exp15
+    # mongodb-memory-server is only for local runs; production uses MongoDB Atlas
+    buildCommand: npm ci --omit=optional
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SEED_DEMO
+        value: "true"
+      # Add these in the Render dashboard (never in this file):
+      - key: MONGODB_URI
+        sync: false
+      - key: GEMINI_API_KEY
         sync: false

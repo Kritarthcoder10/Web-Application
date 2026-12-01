@@ -11,6 +11,7 @@ experiment number.
 |---|---|
 | Lab portal (Exp 1–4, static) | https://kritarth-webdev-lab.vercel.app |
 | Exp 12 PixelMuse (Node.js + AI) | https://pixelmuse-kritarth.onrender.com |
+| Exp 15 StudyHub AI (full stack + AI) | https://studyhub-kritarth.onrender.com |
 
 ## Experiments
 
@@ -29,10 +30,12 @@ experiment number.
 | 11 | PostCraft — AI content generator | Express, Gemini / OpenAI | `cd exp11; npm start` → :4011 |
 | 12 | PixelMuse — AI image generation & captioning | Express, Pollinations, Gemini vision | `cd exp12; npm start` → :4012 |
 | 13 | Deployment & version control | Git, GitHub, Vercel, Render, GitHub Actions | see `exp13/DEPLOYMENT.md` |
+| 14 | Testing, security & performance (on Exp 6) | node:test, OWASP checks, Lighthouse | `cd exp14; npm test` |
+| 15 | StudyHub AI — complete AI full-stack app | SPA, Express, MongoDB Atlas, JWT, Gemini / OpenAI, Render | `cd exp15; npm start` → :4015 |
 
 Each experiment folder has its own `README.md` and the AI prompt used (`PROMPT.md`).
 AI experiments (9–12) run in **demo mode** without API keys; copy `.env.example` to `.env` to add keys.
-MongoDB experiments (5–8) start a local MongoDB automatically when `MONGODB_URI` is not set.
+MongoDB experiments (5–8, 15) start a local MongoDB automatically when `MONGODB_URI` is not set.
 
 ## Version control
 

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="StudyHub AI — save your study notes and turn them into summaries, quizzes and flashcards with AI." />
+  <title>StudyHub AI — Notes + AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <div class="lab-bar">
+    <div class="wrap lab-row">
+      <span><strong>Kritarth Sharma</strong><span class="sep">|</span>B.Tech CSE, JECRC University</span>
+      <span class="lab-exp">Experiment 15 · Complete AI-enabled Full-Stack Web Application</span>
+    </div>
+  </div>
+
+  <!-- top navigation (shown after login) -->
+  <header class="nav" data-nav hidden>
+    <div class="wrap nav-row">
+      <a class="logo" href="#/dashboard"><span class="logo-mark">📚</span><span>StudyHub <b>AI</b></span></a>
+      <button class="menu-btn" data-menu-btn aria-label="Open menu" aria-expanded="false">☰</button>
+      <nav class="links" data-links aria-label="Main">
+        <a href="#/dashboard" data-route-link="dashboard">Dashboard</a>
+        <a href="#/notes" data-route-link="notes">My notes</a>
+        <a href="#/admin" data-route-link="admin" data-admin-only hidden>Admin</a>
+        <span class="who" data-who></span>
+        <button class="btn btn-ghost sm" data-logout>Log out</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap" data-view-root tabindex="-1"></main>
+
+  <footer class="foot wrap">StudyHub AI · Designed &amp; developed by <strong>Kritarth Sharma</strong> · Web Development using AI Lab, Experiment 15</footer>
+  <div class="toasts" data-toasts aria-live="polite"></div>
+
+  <!-- ===== view templates ===== -->
+  <template id="t-auth">
+    <section class="auth">
+      <div class="auth-hero">
+        <span class="pill">🎓 Notes + Generative AI</span>
+        <h1>Your notes,<br /><span>supercharged.</span></h1>
+        <p class="lead">Write or paste your class notes, then let AI turn them into a summary, a quiz, flashcards or a simple explanation — saved with the note.</p>
+        <ul class="ticks">
+          <li>🔐 Secure login (bcrypt + JWT)</li>
+          <li>🗄️ Notes stored in MongoDB</li>
+          <li>✨ Gemini / OpenAI powered study tools</li>
+          <li>☁️ Deployed on the cloud</li>
+        </ul>
+      </div>
+      <div class="card auth-card">
+        <div class="tabs" role="tablist">
+          <button class="tab is-active" role="tab" aria-selected="true" data-tab="login">Login</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="register">Create account</button>
+        </div>
+        <form data-form="login" novalidate>
+          <div class="field"><label for="l-email">Email</label><input id="l-email" name="email" type="email" autocomplete="username" /><p class="err" data-err="email"></p></div>
+          <div class="field"><label for="l-pass">Password</label><input id="l-pass" name="password" type="password" autocomplete="current-password" /><p class="err" data-err="password"></p></div>
+          <p class="form-msg" data-msg role="alert"></p>
+          <button class="btn btn-primary full" type="submit">Log in</button>
+        </form>
+        <form data-form="register" novalidate hidden>
+          <div class="field"><label for="r-name">Full name</label><input id="r-name" name="name" autocomplete="name" /><p class="err" data-err="name"></p></div>
+          <div class="field"><label for="r-email">Email</label><input id="r-email" name="email" type="email" autocomplete="email" /><p class="err" data-err="email"></p></div>
+          <div class="field"><label for="r-pass">Password <span class="muted">(8+ chars, a letter and a number)</span></label><input id="r-pass" name="password" type="password" autocomplete="new-password" /><p class="err" data-err="password"></p></div>
+          <p class="form-msg" data-msg role="alert"></p>
+          <button class="btn btn-primary full" type="submit">Create account</button>
+        </form>
+        <div class="demo" data-demo-box hidden>
+          <span class="muted small">Demo accounts:</span>
+          <button class="btn btn-ghost sm" data-demo="student">Fill student</button>
+          <button class="btn btn-ghost sm" data-demo="admin">Fill admin</button>
+        </div>
+      </div>
+    </section>
+  </template>
+
+  <template id="t-dashboard">
+    <section class="page-head"><h1 data-hello>Hello</h1><a class="btn btn-primary" href="#/notes/new">＋ New note</a></section>
+    <section class="stats" data-stats></section>
+    <div class="dash-grid">
+      <section class="card"><div class="card-head"><h2>Recent notes</h2><a href="#/notes" class="link">All notes →</a></div><ul class="recent" data-recent></ul></section>
+      <section class="card"><div class="card-head"><h2>Notes by subject</h2></div><div class="bars" data-bars></div></section>
+    </div>
+  </template>
+
+  <template id="t-notes">
+    <section class="page-head"><h1>My notes</h1><a class="btn btn-primary" href="#/notes/new">＋ New note</a></section>
+    <div class="toolbar">
+      <input type="search" placeholder="Search title, text or tag…" data-search aria-label="Search notes" />
+      <select data-subject aria-label="Filter by subject"><option value="">All subjects</option></select>
+    </div>
+    <div class="note-grid" data-grid></div>
+    <p class="empty" data-empty hidden>No notes yet. <a href="#/notes/new">Write your first note →</a></p>
+  </template>
+
+  <template id="t-editor">
+    <section class="page-head"><h1 data-editor-title>New note</h1><a class="link" href="#/notes">← Back to notes</a></section>
+    <div class="editor-grid">
+      <form class="card" data-note-form novalidate>
+        <div class="row-2">
+          <div class="field"><label for="n-title">Title</label><input id="n-title" name="title" maxlength="120" /><p class="err" data-err="title"></p></div>
+          <div class="field"><label for="n-subject">Subject</label><input id="n-subject" name="subject" maxlength="40" list="subjects" placeholder="e.g. DBMS" /><datalist id="subjects" data-subject-list></datalist><p class="err" data-err="subject"></p></div>
+        </div>
+        <div class="field"><label for="n-content">Note</label><textarea id="n-content" name="content" rows="14" maxlength="20000" placeholder="Write or paste your class notes here…"></textarea><div class="under"><p class="err" data-err="content"></p><span class="muted small" data-words>0 words</span></div></div>
+        <div class="row-2">
+          <div class="field"><label for="n-tags">Tags <span class="muted">(comma separated)</span></label><input id="n-tags" name="tags" placeholder="unit-3, exam" /><p class="err" data-err="tags"></p></div>
+          <label class="check"><input type="checkbox" name="pinned" /> 📌 Pin to top</label>
+        </div>
+        <p class="form-msg" data-msg role="alert"></p>
+        <div class="actions">
+          <button class="btn btn-primary" type="submit" data-save>Save note</button>
+          <button class="btn btn-ghost danger" type="button" data-delete hidden>Delete</button>
+        </div>
+      </form>
+
+      <section class="card ai-card" aria-labelledby="ai-title">
+        <div class="card-head"><h2 id="ai-title">✨ AI study tools</h2><span class="tag" data-ai-badge></span></div>
+        <p class="muted small" data-ai-hint>Save the note first, then pick a tool.</p>
+        <div class="ai-modes" data-ai-modes>
+          <button data-mode="summarize">📝 Summarize</button><button data-mode="quiz">❓ Quiz me</button>
+          <button data-mode="flashcards">🗂️ Flashcards</button><button data-mode="explain">💡 Explain simply</button>
+        </div>
+        <label class="level">Level <select data-level><option value="beginner">Beginner</option><option value="exam">Exam revision</option></select></label>
+        <div class="ai-out" data-ai-out></div>
+        <h3>Saved results</h3>
+        <ul class="ai-history" data-ai-history><li class="muted small">Nothing yet.</li></ul>
+      </section>
+    </div>
+  </template>
+
+  <template id="t-admin">
+    <section class="page-head"><h1>Admin</h1></section>
+    <section class="stats" data-admin-stats></section>
+    <section class="card"><div class="card-head"><h2>Users</h2></div>
+      <div class="table-wrap"><table class="users"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Notes</th><th>Joined</th><th></th></tr></thead><tbody data-users></tbody></table></div>
+    </section>
+  </template>
+
+  <script src="/app.js"></script>
+</body>
+</html>
