@@ -5,7 +5,7 @@
 
 const OPENAI_URL = 'https://api.openai.com/v1/chat/completions';
 const GEMINI_URL = (model) => `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-const TIMEOUT_MS = Number(process.env.AI_TIMEOUT_MS || 45000);
+const TIMEOUT_MS = Number(process.env.AI_TIMEOUT_MS || 25000); // per model attempt
 
 export const MODELS = {
   openai: process.env.OPENAI_MODEL || 'gpt-5.4-mini',
@@ -18,6 +18,18 @@ export const MODELS = {
 const GEMINI_FALLBACKS = (process.env.GEMINI_FALLBACK_MODELS || 'gemini-flash-latest,gemini-3.8-flash-lite,gemini-flash-lite-latest')
   .split(',').map((m) => m.trim()).filter(Boolean);
 export const GEMINI_CHAIN = [...new Set([MODELS.gemini, ...GEMINI_FALLBACKS])];
+
+// Remember models that were busy / rate-limited / slow and skip them for a while, so a request
+// does not waste time and free-tier quota on a model that just failed.
+const cooling = new Map(); // model -> time (ms) until it is tried again
+export function geminiOrder() {
+  const now = Date.now();
+  const ready = GEMINI_CHAIN.filter((m) => !(cooling.get(m) > now));
+  return ready.length ? ready : [...GEMINI_CHAIN]; // all cooling → try them all anyway
+}
+export function coolDown(model, err) {
+  cooling.set(model, Date.now() + (err.status === 429 ? 60_000 : 10 * 60_000));
+}
 
 export function availableProviders() {
   return {
@@ -58,7 +70,7 @@ async function postJson(url, headers, body) {
       const msg = data?.error?.message || `HTTP ${res.status}`;
       // Gemini answers 400 "API key not valid" for a wrong key; OpenAI answers 401
       if (res.status === 401 || res.status === 403 || /api key/i.test(msg)) throw new ProviderError('The AI provider rejected the API key — check it in .env', 502);
-      if (res.status === 429) throw new ProviderError('The AI provider rate limit or quota was reached — wait a minute and try again', 429);
+      if (res.status === 429) throw new ProviderError('The AI provider rate limit or quota was reached — wait a minute and try again', 429, true);
       if (res.status === 404) throw new ProviderError(`Model not found — check the model name in .env (${msg})`, 502, true);
       // 500 / 503 "model is overloaded / high demand" — temporary, another model may answer
       if (res.status >= 500 || /high demand|overloaded|unavailable/i.test(msg)) {
@@ -68,7 +80,7 @@ async function postJson(url, headers, body) {
     }
     return data;
   } catch (e) {
-    if (e.name === 'AbortError') throw new ProviderError('The AI provider took too long to answer', 504);
+    if (e.name === 'AbortError') throw new ProviderError('The AI provider took too long to answer', 504, true);
     if (e instanceof ProviderError) throw e;
     throw new ProviderError('Could not reach the AI provider (network error)', 502);
   } finally {
@@ -96,9 +108,9 @@ export async function generate({ provider, system, messages, maxTokens = 800, de
       generationConfig: { maxOutputTokens: Math.max(2048, maxTokens * 3) },
     };
     let data; let lastErr;
-    for (const m of GEMINI_CHAIN) {
+    for (const m of geminiOrder()) {
       try { data = await postJson(GEMINI_URL(m), { 'x-goog-api-key': process.env.GEMINI_API_KEY }, body); model = m; break; }
-      catch (e) { lastErr = e; if (!e.retryable) throw e; console.warn(`[ai] ${m}: ${e.message} → trying next model`); }
+      catch (e) { lastErr = e; if (!e.retryable) throw e; coolDown(m, e); console.warn(`[ai] ${m}: ${e.message} → trying next model`); }
     }
     if (!data) throw lastErr;
     if (data.promptFeedback?.blockReason) throw new ProviderError('The request was blocked by the provider safety filter', 400);

@@ -1,5 +1,5 @@
 // Image captioning with Gemini or OpenAI vision (image sent as base64), or an honest demo caption.
-import { MODELS, GEMINI_CHAIN } from './ai.js';
+import { MODELS, geminiOrder, coolDown } from './ai.js';
 
 export const CAPTION_MODES = {
   caption: 'Write ONE short, natural caption (max 20 words) for this image, suitable for a social media post.',
@@ -22,13 +22,13 @@ class VisionError extends Error { constructor(m, status = 502) { super(m); this.
 
 async function post(url, headers, body) {
   const ctrl = new AbortController();
-  const t = setTimeout(() => ctrl.abort(), 60000);
+  const t = setTimeout(() => ctrl.abort(), 30000); // per model attempt
   try {
     const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify(body), signal: ctrl.signal });
     const data = await res.json().catch(() => ({}));
     const msg = data?.error?.message || `HTTP ${res.status}`;
     if (res.status === 401 || res.status === 403 || /api key/i.test(msg)) throw new VisionError('The AI provider rejected the API key — check .env');
-    if (res.status === 429) throw new VisionError('Rate limit or quota reached — try again in a minute', 429);
+    if (res.status === 429) { const e = new VisionError('Rate limit or quota reached — try again in a minute', 429); e.retryable = true; throw e; }
     // 404 model missing or 5xx / "high demand" → another model may answer (see GEMINI_CHAIN)
     if (res.status === 404 || res.status >= 500 || /high demand|overloaded|unavailable/i.test(msg)) {
       const e = new VisionError('The AI model is busy right now (high demand) — please try again in a minute', 503); e.retryable = true; throw e;
@@ -37,7 +37,9 @@ async function post(url, headers, body) {
     return data;
   } catch (e) {
     if (e instanceof VisionError) throw e;
-    throw new VisionError(e.name === 'AbortError' ? 'The AI provider took too long' : 'Could not reach the AI provider', 504);
+    const err = new VisionError(e.name === 'AbortError' ? 'The AI provider took too long' : 'Could not reach the AI provider', 504);
+    if (e.name === 'AbortError') err.retryable = true;
+    throw err;
   } finally { clearTimeout(t); }
 }
 
@@ -52,9 +54,9 @@ export async function captionImage({ base64, mimeType, mode, stats }) {
       generationConfig: { maxOutputTokens: 1024 },
     };
     let data; let lastErr;
-    for (const m of GEMINI_CHAIN) {
+    for (const m of geminiOrder()) {
       try { data = await post(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`, { 'x-goog-api-key': process.env.GEMINI_API_KEY }, body); model = m; break; }
-      catch (e) { lastErr = e; if (!e.retryable) throw e; console.warn(`[vision] ${m}: ${e.message} → trying next model`); }
+      catch (e) { lastErr = e; if (!e.retryable) throw e; coolDown(m, e); console.warn(`[vision] ${m}: ${e.message} → trying next model`); }
     }
     if (!data) throw lastErr;
     text = data.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('');
