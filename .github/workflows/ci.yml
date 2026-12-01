@@ -1,0 +1,54 @@
+# CI — runs on every push and pull request to main
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  static-site:
+    name: Build static portal (Exp 1–4)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/build-static.mjs
+      - name: Check every experiment page exists
+        run: for e in exp1 exp2 exp3 exp4; do test -f dist/$e/index.html || { echo "missing $e"; exit 1; }; done
+
+  pixelmuse:
+    name: Exp 12 server starts and answers /api/health
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: exp12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: exp12/package-lock.json
+      - run: npm ci
+      - name: Start server and call the health endpoint
+        run: |
+          PORT=4012 npm start &
+          for i in $(seq 1 20); do curl -fs http://localhost:4012/api/health && exit 0; sleep 1; done
+          echo "server did not start"; exit 1
+
+  syntax:
+    name: Syntax check all server files
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          for f in $(git ls-files 'exp*/server.js' 'exp*/lib/*.js' 'exp*/routes/*.js' 'exp*/models/*.js' 'exp*/middleware/*.js'); do
+            node --check "$f" || exit 1
+          done
