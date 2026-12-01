@@ -13,6 +13,12 @@ export const MODELS = {
   demo: 'local-demo',
 };
 
+// If the main Gemini model is overloaded (503 "high demand") or missing (404), try these in order.
+// The "-latest" names are Google's aliases that always point to a current Flash model.
+const GEMINI_FALLBACKS = (process.env.GEMINI_FALLBACK_MODELS || 'gemini-flash-latest,gemini-3.8-flash-lite,gemini-flash-lite-latest')
+  .split(',').map((m) => m.trim()).filter(Boolean);
+export const GEMINI_CHAIN = [...new Set([MODELS.gemini, ...GEMINI_FALLBACKS])];
+
 export function availableProviders() {
   return {
     openai: Boolean(process.env.OPENAI_API_KEY),
@@ -39,7 +45,7 @@ export function pickProvider(requested) {
 }
 
 class ProviderError extends Error {
-  constructor(message, status = 502) { super(message); this.status = status; }
+  constructor(message, status = 502, retryable = false) { super(message); this.status = status; this.retryable = retryable; }
 }
 
 async function postJson(url, headers, body) {
@@ -53,7 +59,11 @@ async function postJson(url, headers, body) {
       // Gemini answers 400 "API key not valid" for a wrong key; OpenAI answers 401
       if (res.status === 401 || res.status === 403 || /api key/i.test(msg)) throw new ProviderError('The AI provider rejected the API key — check it in .env', 502);
       if (res.status === 429) throw new ProviderError('The AI provider rate limit or quota was reached — wait a minute and try again', 429);
-      if (res.status === 404) throw new ProviderError(`Model not found — check the model name in .env (${msg})`, 502);
+      if (res.status === 404) throw new ProviderError(`Model not found — check the model name in .env (${msg})`, 502, true);
+      // 500 / 503 "model is overloaded / high demand" — temporary, another model may answer
+      if (res.status >= 500 || /high demand|overloaded|unavailable/i.test(msg)) {
+        throw new ProviderError('The AI model is busy right now (high demand) — please try again in a minute', 503, true);
+      }
       throw new ProviderError(`AI provider error: ${msg}`, 502);
     }
     return data;
@@ -70,6 +80,7 @@ async function postJson(url, headers, body) {
 export async function generate({ provider, system, messages, maxTokens = 800, demo }) {
   const started = Date.now();
   let text;
+  let model = MODELS[provider];
   if (provider === 'openai') {
     const data = await postJson(OPENAI_URL, { Authorization: `Bearer ${process.env.OPENAI_API_KEY}` }, {
       model: MODELS.openai,
@@ -79,11 +90,17 @@ export async function generate({ provider, system, messages, maxTokens = 800, de
     });
     text = data.choices?.[0]?.message?.content;
   } else if (provider === 'gemini') {
-    const data = await postJson(GEMINI_URL(MODELS.gemini), { 'x-goog-api-key': process.env.GEMINI_API_KEY }, {
+    const body = {
       systemInstruction: { parts: [{ text: system }] },
       contents: messages.map((m) => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] })),
       generationConfig: { maxOutputTokens: Math.max(2048, maxTokens * 3) },
-    });
+    };
+    let data; let lastErr;
+    for (const m of GEMINI_CHAIN) {
+      try { data = await postJson(GEMINI_URL(m), { 'x-goog-api-key': process.env.GEMINI_API_KEY }, body); model = m; break; }
+      catch (e) { lastErr = e; if (!e.retryable) throw e; console.warn(`[ai] ${m}: ${e.message} → trying next model`); }
+    }
+    if (!data) throw lastErr;
     if (data.promptFeedback?.blockReason) throw new ProviderError('The request was blocked by the provider safety filter', 400);
     text = data.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('');
   } else {
@@ -91,5 +108,5 @@ export async function generate({ provider, system, messages, maxTokens = 800, de
     text = demo();
   }
   if (!text || !text.trim()) throw new ProviderError('The AI returned an empty answer — try again or shorten the request', 502);
-  return { text: text.trim(), provider, model: MODELS[provider], demo: provider === 'demo', ms: Date.now() - started };
+  return { text: text.trim(), provider, model, demo: provider === 'demo', ms: Date.now() - started };
 }

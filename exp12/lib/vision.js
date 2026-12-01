@@ -1,5 +1,5 @@
 // Image captioning with Gemini or OpenAI vision (image sent as base64), or an honest demo caption.
-import { MODELS } from './ai.js';
+import { MODELS, GEMINI_CHAIN } from './ai.js';
 
 export const CAPTION_MODES = {
   caption: 'Write ONE short, natural caption (max 20 words) for this image, suitable for a social media post.',
@@ -29,6 +29,10 @@ async function post(url, headers, body) {
     const msg = data?.error?.message || `HTTP ${res.status}`;
     if (res.status === 401 || res.status === 403 || /api key/i.test(msg)) throw new VisionError('The AI provider rejected the API key — check .env');
     if (res.status === 429) throw new VisionError('Rate limit or quota reached — try again in a minute', 429);
+    // 404 model missing or 5xx / "high demand" → another model may answer (see GEMINI_CHAIN)
+    if (res.status === 404 || res.status >= 500 || /high demand|overloaded|unavailable/i.test(msg)) {
+      const e = new VisionError('The AI model is busy right now (high demand) — please try again in a minute', 503); e.retryable = true; throw e;
+    }
     if (!res.ok) throw new VisionError(`AI provider error: ${msg}`);
     return data;
   } catch (e) {
@@ -41,11 +45,18 @@ export async function captionImage({ base64, mimeType, mode, stats }) {
   const provider = pickCaptionProvider();
   const started = Date.now();
   let text;
+  let model = MODELS[provider] || 'local-demo';
   if (provider === 'gemini') {
-    const data = await post(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(MODELS.gemini)}:generateContent`, { 'x-goog-api-key': process.env.GEMINI_API_KEY }, {
+    const body = {
       contents: [{ role: 'user', parts: [{ inline_data: { mime_type: mimeType, data: base64 } }, { text: CAPTION_MODES[mode] }] }],
       generationConfig: { maxOutputTokens: 1024 },
-    });
+    };
+    let data; let lastErr;
+    for (const m of GEMINI_CHAIN) {
+      try { data = await post(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`, { 'x-goog-api-key': process.env.GEMINI_API_KEY }, body); model = m; break; }
+      catch (e) { lastErr = e; if (!e.retryable) throw e; console.warn(`[vision] ${m}: ${e.message} → trying next model`); }
+    }
+    if (!data) throw lastErr;
     text = data.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('');
   } else if (provider === 'openai') {
     const data = await post('https://api.openai.com/v1/chat/completions', { Authorization: `Bearer ${process.env.OPENAI_API_KEY}` }, {
@@ -58,7 +69,7 @@ export async function captionImage({ base64, mimeType, mode, stats }) {
     text = demoCaption(mode, stats);
   }
   if (!text?.trim()) throw new VisionError('The AI returned an empty caption — try again');
-  return { text: text.trim(), provider, model: MODELS[provider] || 'local-demo', demo: provider === 'demo', ms: Date.now() - started };
+  return { text: text.trim(), provider, model, demo: provider === 'demo', ms: Date.now() - started };
 }
 
 // Demo mode cannot "see" the picture. It only uses simple numbers the browser measured
