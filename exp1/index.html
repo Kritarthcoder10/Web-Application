@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Portfolio of Kritarth Sharma — full-stack developer and B.Tech CSE student at JECRC University, Jaipur." />
+  <meta name="color-scheme" content="light dark" />
+  <title>Kritarth Sharma — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===== Header: sticky, numbered navigation. Mobile menu is CSS-only (checkbox hack). ===== -->
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="mark" href="#top" aria-label="Kritarth Sharma, back to top">
+        <span class="mark-badge">KS</span>
+        <span class="mark-text">Kritarth&nbsp;Sharma <span class="muted">/ Portfolio</span></span>
+      </a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Open menu" />
+      <label for="nav-toggle" class="nav-burger" aria-hidden="true"><span></span><span></span></label>
+
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="#work"><span class="idx">01</span> Work</a></li>
+          <li><a href="#about"><span class="idx">02</span> About</a></li>
+          <li><a href="#skills"><span class="idx">03</span> Toolkit</a></li>
+          <li><a href="#contact"><span class="idx">04</span> Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===== Hero ===== -->
+    <section class="hero wrap" id="top" aria-labelledby="hero-title">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Open to internships &amp; SDE roles</p>
+
+      <div class="hero-grid">
+        <h1 id="hero-title" class="hero-title">
+          <span class="line">Kritarth</span>
+          <span class="line indent"><em>Sharma</em><span class="accent">.</span></span>
+        </h1>
+
+        <aside class="index-card" aria-label="Quick facts">
+          <p class="card-label">Index card №&nbsp;001</p>
+          <dl>
+            <div><dt>Role</dt><dd>Full-stack developer</dd></div>
+            <div><dt>Studying</dt><dd>B.Tech CSE, JECRC '27</dd></div>
+            <div><dt>CGPA</dt><dd>8.98</dd></div>
+            <div><dt>Based in</dt><dd>Jaipur, Rajasthan</dd></div>
+            <div><dt>DSA</dt><dd>150+ problems solved</dd></div>
+          </dl>
+        </aside>
+      </div>
+
+      <p class="hero-lede">
+        I build full-stack apps with React, Node, Express and MongoDB — clean code,
+        sensible data models, and features that hold up when real users arrive.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn btn-ink" href="#work">See the work <span aria-hidden="true">↘</span></a>
+        <a class="btn btn-line" href="#contact">Say hello</a>
+      </div>
+    </section>
+
+    <!-- Decorative ticker; hidden from screen readers, paused for reduced motion -->
+    <div class="ticker-wrap" aria-hidden="true">
+    <div class="ticker">
+      <div class="ticker-track">
+        <span>C++</span><span>✶</span><span>JavaScript</span><span>✶</span><span>Java</span><span>✶</span>
+        <span>React.js</span><span>✶</span><span>Node.js</span><span>✶</span><span>Express.js</span><span>✶</span>
+        <span>MongoDB</span><span>✶</span><span>SQL</span><span>✶</span><span>DSA</span><span>✶</span>
+        <span>C++</span><span>✶</span><span>JavaScript</span><span>✶</span><span>Java</span><span>✶</span>
+        <span>React.js</span><span>✶</span><span>Node.js</span><span>✶</span><span>Express.js</span><span>✶</span>
+        <span>MongoDB</span><span>✶</span><span>SQL</span><span>✶</span><span>DSA</span><span>✶</span>
+      </div>
+    </div>
+    </div>
+
+    <!-- ===== 01 Work: editorial list instead of cards ===== -->
+    <section class="section wrap" id="work" aria-labelledby="work-title">
+      <header class="section-head">
+        <span class="section-num">01</span>
+        <h2 id="work-title">Selected work</h2>
+        <p class="section-note">Projects &amp; hackathons, newest first.</p>
+      </header>
+
+      <ol class="work-list">
+        <li class="work-item">
+          <a href="https://projecthub-devnexus.vercel.app/login" class="work-link" target="_blank" rel="noopener">
+            <span class="work-year">2026</span>
+            <span class="work-main">
+              <span class="work-title">ProjectHub</span>
+              <span class="work-desc">Project management system with secure auth, role-based access control and CRUD for projects, tasks and users.</span>
+            </span>
+            <span class="work-tags"><span>React</span><span>Express</span><span>MongoDB</span><span>RBAC</span></span>
+            <span class="work-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li class="work-item">
+          <a href="https://cravebite-psi.vercel.app/" class="work-link" target="_blank" rel="noopener">
+            <span class="work-year">2025</span>
+            <span class="work-main">
+              <span class="work-title">CraveBite</span>
+              <span class="work-desc">Food ordering platform with restaurant browsing, cart, order processing and Razorpay sandbox payments.</span>
+            </span>
+            <span class="work-tags"><span>Next.js</span><span>TypeScript</span><span>Prisma</span><span>SQLite</span></span>
+            <span class="work-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li class="work-item">
+          <div class="work-link">
+            <span class="work-year">2024</span>
+            <span class="work-main">
+              <span class="work-title">INNOV8 Hackathon <span class="work-badge">Top 30</span></span>
+              <span class="work-desc">Placed in the top 30 of 200+ teams.</span>
+            </span>
+            <span class="work-tags"><span>Hackathon</span><span>Teamwork</span></span>
+            <span class="work-arrow" aria-hidden="true">✶</span>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ===== 02 About + timeline ===== -->
+    <section class="section wrap" id="about" aria-labelledby="about-title">
+      <header class="section-head">
+        <span class="section-num">02</span>
+        <h2 id="about-title">About</h2>
+      </header>
+
+      <div class="about-grid">
+        <div class="about-copy">
+          <p class="pull">
+            Strong fundamentals first — then frameworks. That is how I write code that scales.
+          </p>
+          <p>
+            I'm a Computer Science undergraduate at JECRC University with a solid base in
+            OOP, Data Structures &amp; Algorithms, DBMS and SQL. I've solved 150+ DSA problems
+            and use that problem-solving habit in every project I build.
+          </p>
+          <p>
+            Most of my work is full-stack — React.js on the front, Node.js and Express.js on the
+            back, MongoDB or SQL underneath. Outside code I volunteer at events like the
+            JU Rhythm cultural fest and take part in hackathons whenever I can.
+          </p>
+        </div>
+
+        <ol class="timeline" aria-label="Timeline">
+          <li><time datetime="2026-01">2026</time><span>Built ProjectHub, a full-stack project management system</span></li>
+          <li><time datetime="2025-11">2025</time><span>Smart India Hackathon — qualified for round two</span></li>
+          <li><time datetime="2025-07">2025</time><span>Shipped CraveBite with Razorpay sandbox payments</span></li>
+          <li><time datetime="2024-10">2024</time><span>INNOV8 Hackathon — top 30 of 200+ teams</span></li>
+          <li><time datetime="2023">2023</time><span>Started B.Tech CSE at JECRC University</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== 03 Toolkit ===== -->
+    <section class="section wrap" id="skills" aria-labelledby="skills-title">
+      <header class="section-head">
+        <span class="section-num">03</span>
+        <h2 id="skills-title">Toolkit</h2>
+      </header>
+
+      <div class="toolkit">
+        <div class="tool-col">
+          <h3>Languages &amp; CS</h3>
+          <ul><li>C++, JavaScript, Java</li><li>Data Structures &amp; Algorithms</li><li>OOP</li><li>DBMS, OS, Computer Networks</li></ul>
+        </div>
+        <div class="tool-col">
+          <h3>Web stack</h3>
+          <ul><li>HTML5, CSS3</li><li>React.js</li><li>Node.js</li><li>Express.js</li></ul>
+        </div>
+        <div class="tool-col">
+          <h3>Data &amp; tools</h3>
+          <ul><li>MongoDB</li><li>SQL</li><li>Git &amp; GitHub</li><li>VS Code</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 04 Contact ===== -->
+    <section class="section wrap" id="contact" aria-labelledby="contact-title">
+      <header class="section-head">
+        <span class="section-num">04</span>
+        <h2 id="contact-title">Contact</h2>
+      </header>
+
+      <div class="contact-grid">
+        <div>
+          <p class="contact-big">Have a project, a role, or a hackathon team spot? <em>Write to me.</em></p>
+          <ul class="contact-lines">
+            <li><span class="muted">Email</span> <a href="mailto:10589kritbps@gmail.com">10589kritbps@gmail.com</a></li>
+            <li><span class="muted">GitHub</span> <a href="https://github.com/Kritarthcoder10" target="_blank" rel="noopener">github.com/Kritarthcoder10</a></li>
+            <li><span class="muted">LinkedIn</span> <a href="https://www.linkedin.com/in/kritarth-sharma-a85a7a28b/" target="_blank" rel="noopener">in/kritarth-sharma</a></li>
+            <li><span class="muted">Based</span> Jaipur, Rajasthan</li>
+          </ul>
+        </div>
+
+        <!-- HTML5 validation: required, type=email, minlength. :user-invalid styles errors after interaction. -->
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required minlength="2" />
+            <p class="hint" id="name-hint">At least 2 characters.</p>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required />
+            <p class="hint" id="email-hint">A valid email, so I can reply.</p>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required minlength="10"></textarea>
+            <p class="hint" id="message-hint">At least 10 characters.</p>
+          </div>
+          <button class="btn btn-ink" type="submit">Send note <span aria-hidden="true">↗</span></button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>© 2026 Kritarth Sharma. Hand-set in HTML5 &amp; CSS3.</p>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Minimal script: only to show a success message (no backend in Exp 1). -->
+  <script>
+    const form = document.getElementById('contact-form');
+    const status = document.getElementById('form-status');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      form.classList.add('was-submitted');
+      if (!form.checkValidity()) {
+        status.textContent = 'Please fix the highlighted fields.';
+        status.dataset.state = 'error';
+        form.querySelector(':invalid').focus();
+        return;
+      }
+      const name = form.name.value.trim().split(' ')[0];
+      status.textContent = `Thanks, ${name} — your note is on its way.`;
+      status.dataset.state = 'ok';
+      form.reset();
+      form.classList.remove('was-submitted');
+    });
+    // Close the mobile menu after choosing a link
+    document.querySelectorAll('.site-nav a').forEach(a =>
+      a.addEventListener('click', () => { document.getElementById('nav-toggle').checked = false; })
+    );
+  </script>
+</body>
+</html>
