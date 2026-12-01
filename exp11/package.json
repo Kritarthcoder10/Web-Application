@@ -1,0 +1,18 @@
+{
+  "name": "exp11-postcraft",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Exp 11 — AI content generator for blogs, emails and social media posts (Kritarth Sharma)",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "dev": "node --env-file-if-exists=.env --watch server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}

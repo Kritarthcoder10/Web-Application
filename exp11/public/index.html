@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="PostCraft — AI content generator for blog posts, emails and social media." />
+  <title>PostCraft — AI Content Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="lab-bar">
+    <div class="wrap lab-row">
+      <span><strong>Kritarth Sharma</strong><span class="sep">|</span>B.Tech CSE, JECRC University</span>
+      <span class="lab-exp">Experiment 11 · AI Content Generation (Blogs · Emails · Social Media)</span>
+    </div>
+  </div>
+
+  <header class="top wrap">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">🖋️</span>
+      <div>
+        <h1>PostCraft</h1>
+        <p class="muted">Write blogs, emails and social posts in seconds — then refine, preview and copy.</p>
+      </div>
+    </div>
+    <span class="status" data-status>Checking…</span>
+  </header>
+
+  <main class="wrap layout">
+    <!-- ===== Brief ===== -->
+    <section class="card brief" aria-labelledby="brief-title">
+      <h2 id="brief-title">1 · What do you want to write?</h2>
+      <div class="types" role="radiogroup" aria-label="Content type" data-types>
+        <button class="type is-active" role="radio" aria-checked="true" data-type="blog"><span>📝</span>Blog post</button>
+        <button class="type" role="radio" aria-checked="false" data-type="email"><span>✉️</span>Email</button>
+        <button class="type" role="radio" aria-checked="false" data-type="linkedin"><span>💼</span>LinkedIn</button>
+        <button class="type" role="radio" aria-checked="false" data-type="instagram"><span>📸</span>Instagram</button>
+        <button class="type" role="radio" aria-checked="false" data-type="x"><span>𝕏</span>X thread</button>
+        <button class="type" role="radio" aria-checked="false" data-type="notice"><span>📢</span>Event notice</button>
+      </div>
+
+      <form data-form novalidate>
+        <div class="field">
+          <label for="topic">Topic</label>
+          <input id="topic" name="topic" maxlength="300" placeholder="e.g. Why every student should learn Git" data-topic />
+          <p class="err" data-err="topic"></p>
+          <div class="chips" data-examples></div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="audience">Audience <span class="muted">(optional)</span></label>
+            <input id="audience" name="audience" maxlength="100" placeholder="e.g. first-year B.Tech students" />
+          </div>
+          <div class="field">
+            <label for="language">Language</label>
+            <select id="language" name="language"><option value="english">English</option><option value="hinglish">Hinglish</option><option value="hindi">हिंदी</option></select>
+          </div>
+        </div>
+
+        <fieldset class="field">
+          <legend>Tone</legend>
+          <div class="seg" data-tones>
+            <button type="button" class="is-active" data-tone="professional">Professional</button>
+            <button type="button" data-tone="friendly">Friendly</button>
+            <button type="button" data-tone="casual">Casual</button>
+            <button type="button" data-tone="persuasive">Persuasive</button>
+            <button type="button" data-tone="formal">Formal</button>
+          </div>
+        </fieldset>
+        <fieldset class="field">
+          <legend>Length</legend>
+          <div class="seg" data-lengths>
+            <button type="button" data-length="short">Short</button>
+            <button type="button" class="is-active" data-length="medium">Medium</button>
+            <button type="button" data-length="long">Long</button>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="points">Key points <span class="muted">(optional, one per line)</span></label>
+          <textarea id="points" name="keyPoints" rows="3" maxlength="1000" placeholder="Free workshop on Saturday&#10;Bring your laptop"></textarea>
+        </div>
+        <button class="btn btn-primary full" type="submit" data-go>Generate ✨</button>
+      </form>
+    </section>
+
+    <!-- ===== Output ===== -->
+    <section class="card output" aria-labelledby="out-title">
+      <div class="out-head">
+        <h2 id="out-title">2 · Preview &amp; refine</h2>
+        <div class="tabs" role="tablist">
+          <button role="tab" class="tab is-active" aria-selected="true" data-tab="preview">Preview</button>
+          <button role="tab" class="tab" aria-selected="false" data-tab="edit">Edit text</button>
+        </div>
+      </div>
+
+      <div class="meta" data-meta></div>
+
+      <div class="stage" data-stage aria-live="polite">
+        <p class="placeholder">Choose a type, add a topic and press <strong>Generate</strong>. The preview will look like the real platform.</p>
+      </div>
+      <textarea class="editor" data-editor hidden aria-label="Edit generated text"></textarea>
+
+      <div class="stats" data-stats hidden>
+        <span data-words>0 words</span><span data-chars>0 characters</span><span data-read></span>
+        <div class="limit" data-limit-wrap hidden><div class="limit-bar"><span data-limit-bar></span></div><span data-limit-text></span></div>
+      </div>
+
+      <div class="refine" data-refine hidden>
+        <span class="muted small">Refine with AI:</span>
+        <button class="chip-btn" data-refine-act="shorter">✂️ Shorter</button>
+        <button class="chip-btn" data-refine-act="formal">👔 More formal</button>
+        <button class="chip-btn" data-refine-act="catchy">🔥 Catchier hook</button>
+        <button class="chip-btn" data-refine-act="emojis">😊 Add emojis</button>
+        <button class="chip-btn" data-refine-act="simpler">🧩 Simpler</button>
+      </div>
+
+      <div class="actions" data-actions hidden>
+        <button class="btn btn-ghost sm" data-copy>Copy</button>
+        <button class="btn btn-ghost sm" data-dl="md">Download .md</button>
+        <button class="btn btn-ghost sm" data-dl="txt">Download .txt</button>
+        <button class="btn btn-ghost sm" data-undo hidden>↶ Undo refine</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot wrap">PostCraft · Designed &amp; developed by <strong>Kritarth Sharma</strong> · Web Development using AI Lab, Experiment 11</footer>
+  <script src="app.js"></script>
+</body>
+</html>
