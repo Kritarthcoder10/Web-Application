@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="CampusBoard — login, registration and role-based access with Express, MongoDB, bcrypt and JWT." />
+  <title>CampusBoard — Login &amp; Registration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="lab-bar">
+    <div class="wrap lab-row">
+      <span><strong>Kritarth Sharma</strong><span class="sep">|</span>B.Tech CSE, JECRC University</span>
+      <span class="lab-exp">Experiment 6 · Authentication &amp; Authorization (Express + MongoDB + JWT)</span>
+    </div>
+  </div>
+
+  <header class="top wrap">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">🔐</span>
+      <div>
+        <h1>CampusBoard</h1>
+        <p class="muted">College notice board with secure login and role-based access.</p>
+      </div>
+    </div>
+    <span class="status" data-status>Checking API…</span>
+  </header>
+
+  <main class="wrap">
+    <!-- ================= LOGGED-OUT VIEW ================= -->
+    <section class="auth-layout" data-view="auth">
+      <article class="card how">
+        <h2>How login works here</h2>
+        <ol class="flow">
+          <li><strong>Register</strong> — the server checks your details and stores the password only as a <code>bcrypt</code> hash.</li>
+          <li><strong>Login</strong> — the password is compared with the hash; on success the server signs a <code>JWT</code> valid for 1 hour.</li>
+          <li><strong>Every request</strong> sends <code>Authorization: Bearer &lt;token&gt;</code>; the middleware verifies it.</li>
+          <li><strong>Role check</strong> — students can read notices; only admins can post notices and manage users (others get <code>403</code>).</li>
+        </ol>
+        <div class="demo">
+          <p class="muted small">Demo accounts for the practical:</p>
+          <div class="demo-btns">
+            <button class="btn btn-ghost sm" data-demo="admin">Fill admin</button>
+            <button class="btn btn-ghost sm" data-demo="student">Fill student</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card auth-card">
+        <div class="tabs" role="tablist">
+          <button class="tab is-active" role="tab" aria-selected="true" data-tab="login">Login</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="register">Register</button>
+        </div>
+
+        <!-- Login -->
+        <form data-form="login" novalidate>
+          <div class="field">
+            <label for="l-email">Email</label>
+            <input id="l-email" name="email" type="email" autocomplete="username" />
+            <p class="err" data-err="email"></p>
+          </div>
+          <div class="field">
+            <label for="l-pass">Password</label>
+            <div class="pass-wrap">
+              <input id="l-pass" name="password" type="password" autocomplete="current-password" />
+              <button type="button" class="eye" data-eye aria-label="Show password">Show</button>
+            </div>
+            <p class="err" data-err="password"></p>
+          </div>
+          <p class="form-msg" data-msg role="alert"></p>
+          <button class="btn btn-primary full" type="submit">Log in</button>
+        </form>
+
+        <!-- Register -->
+        <form data-form="register" novalidate hidden>
+          <div class="field">
+            <label for="r-name">Full name</label>
+            <input id="r-name" name="name" autocomplete="name" />
+            <p class="err" data-err="name"></p>
+          </div>
+          <div class="field">
+            <label for="r-email">Email</label>
+            <input id="r-email" name="email" type="email" autocomplete="email" />
+            <p class="err" data-err="email"></p>
+          </div>
+          <div class="field">
+            <label for="r-pass">Password</label>
+            <div class="pass-wrap">
+              <input id="r-pass" name="password" type="password" autocomplete="new-password" data-strength-input />
+              <button type="button" class="eye" data-eye aria-label="Show password">Show</button>
+            </div>
+            <div class="meter" aria-hidden="true"><span data-meter></span></div>
+            <p class="hint" data-strength-text>At least 8 characters with a letter and a number.</p>
+            <p class="err" data-err="password"></p>
+          </div>
+          <div class="field">
+            <label for="r-confirm">Confirm password</label>
+            <input id="r-confirm" name="confirm" type="password" autocomplete="new-password" />
+            <p class="err" data-err="confirm"></p>
+          </div>
+          <p class="form-msg" data-msg role="alert"></p>
+          <button class="btn btn-primary full" type="submit">Create account</button>
+          <p class="muted small center">New accounts always get the <strong>student</strong> role.</p>
+        </form>
+      </article>
+    </section>
+
+    <!-- ================= LOGGED-IN VIEW ================= -->
+    <section data-view="app" hidden>
+      <div class="dash-top">
+        <article class="card profile">
+          <div class="avatar" data-avatar>KS</div>
+          <div class="who">
+            <h2 data-p-name>Name</h2>
+            <p class="muted" data-p-email>email</p>
+            <span class="role" data-p-role>student</span>
+          </div>
+          <div class="session">
+            <p class="muted small">Session ends in</p>
+            <p class="countdown" data-countdown>--:--</p>
+            <button class="btn btn-ghost sm" data-logout>Log out</button>
+          </div>
+        </article>
+
+        <article class="card token-card">
+          <h3>Your JWT (decoded)</h3>
+          <p class="muted small">Header and payload are only Base64-encoded — the signature is what makes them trustworthy.</p>
+          <pre class="token" data-token-view></pre>
+        </article>
+      </div>
+
+      <div class="dash-grid">
+        <article class="card">
+          <div class="card-head"><h2>Notices</h2><span class="badge get">GET /api/notices</span></div>
+          <ul class="notices" data-notices></ul>
+        </article>
+
+        <div class="side">
+          <!-- Admin-only: post a notice -->
+          <article class="card" data-admin-only hidden>
+            <div class="card-head"><h2>Post a notice</h2><span class="badge">admin</span></div>
+            <form data-form="notice" novalidate>
+              <div class="field"><label for="n-title">Title</label><input id="n-title" name="title" maxlength="100" /><p class="err" data-err="title"></p></div>
+              <div class="field"><label for="n-tag">Tag</label>
+                <select id="n-tag" name="tag"><option>General</option><option>Exam</option><option>Event</option><option>Placement</option></select></div>
+              <div class="field"><label for="n-body">Text</label><textarea id="n-body" name="body" rows="3" maxlength="600"></textarea><p class="err" data-err="body"></p></div>
+              <p class="form-msg" data-msg role="alert"></p>
+              <button class="btn btn-primary full" type="submit">Publish notice</button>
+            </form>
+          </article>
+
+          <!-- Authorization test: everyone sees this -->
+          <article class="card">
+            <h2>Try the access rules</h2>
+            <p class="muted small">Each button sends a real request. Watch the status code.</p>
+            <div class="try">
+              <button class="btn btn-ghost sm" data-try="users">GET /api/users (admin only)</button>
+              <button class="btn btn-ghost sm" data-try="post">POST /api/notices (admin only)</button>
+              <button class="btn btn-ghost sm" data-try="notoken">GET /api/auth/me without token</button>
+            </div>
+            <p class="try-out" data-try-out></p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Admin-only: manage users -->
+      <article class="card users-card" data-admin-only hidden>
+        <div class="card-head"><h2>Users</h2><span class="badge">admin · GET /api/users</span></div>
+        <div class="table-wrap">
+          <table class="users">
+            <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Last login</th><th></th></tr></thead>
+            <tbody data-users></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- HTTP log -->
+    <article class="card log-card">
+      <div class="card-head"><h2>HTTP request log</h2><span class="muted small">latest first</span></div>
+      <ol class="log" data-log></ol>
+    </article>
+  </main>
+
+  <footer class="foot wrap">CampusBoard · Designed &amp; developed by <strong>Kritarth Sharma</strong> · Web Development using AI Lab, Experiment 6</footer>
+  <div class="toast-area" data-toasts aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
