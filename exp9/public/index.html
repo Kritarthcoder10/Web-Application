@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="StudyMate AI — explain, summarise, quiz and flashcards with OpenAI / Gemini." />
+  <title>StudyMate AI — Text Generation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="lab-bar">
+    <div class="wrap lab-row">
+      <span><strong>Kritarth Sharma</strong><span class="sep">|</span>B.Tech CSE, JECRC University</span>
+      <span class="lab-exp">Experiment 9 · AI Text Generation (OpenAI / Gemini API)</span>
+    </div>
+  </div>
+
+  <header class="top wrap">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">✨</span>
+      <div>
+        <h1>StudyMate AI</h1>
+        <p class="muted">Your study assistant — explain, summarise, quiz yourself and revise faster.</p>
+      </div>
+    </div>
+    <span class="status" data-status>Checking…</span>
+  </header>
+
+  <main class="wrap layout">
+    <!-- ===== Input ===== -->
+    <section class="card input-card" aria-labelledby="in-title">
+      <h2 id="in-title" class="sr-only">Request</h2>
+      <div class="modes" role="radiogroup" aria-label="Mode" data-modes>
+        <button class="mode is-active" role="radio" aria-checked="true" data-mode="explain"><span>💡</span>Explain</button>
+        <button class="mode" role="radio" aria-checked="false" data-mode="summarize"><span>📝</span>Summarize</button>
+        <button class="mode" role="radio" aria-checked="false" data-mode="quiz"><span>❓</span>Quiz</button>
+        <button class="mode" role="radio" aria-checked="false" data-mode="flashcards"><span>🗂️</span>Flashcards</button>
+        <button class="mode" role="radio" aria-checked="false" data-mode="grammar"><span>✍️</span>Fix grammar</button>
+      </div>
+
+      <form data-form novalidate>
+        <label class="lbl" for="prompt" data-prompt-label>What should I explain?</label>
+        <textarea id="prompt" name="prompt" rows="7" maxlength="4000" data-prompt placeholder="e.g. Deadlock in operating systems"></textarea>
+        <div class="under">
+          <p class="err" data-err></p>
+          <span class="muted small" data-count>0 / 4000</span>
+        </div>
+
+        <div class="chips" data-examples></div>
+
+        <div class="opts">
+          <label>Level
+            <select name="level" data-level>
+              <option value="beginner">Beginner</option>
+              <option value="intermediate">Intermediate</option>
+              <option value="exam">Exam revision</option>
+            </select>
+          </label>
+          <label>Length
+            <select name="length" data-length>
+              <option value="short">Short</option>
+              <option value="medium" selected>Medium</option>
+              <option value="long">Long</option>
+            </select>
+          </label>
+          <label>Provider
+            <select name="provider" data-provider>
+              <option value="auto">Auto</option>
+              <option value="gemini">Gemini</option>
+              <option value="openai">OpenAI</option>
+              <option value="demo">Demo (no key)</option>
+            </select>
+          </label>
+        </div>
+
+        <button class="btn btn-primary full" type="submit" data-go>Generate ✨</button>
+        <p class="muted small center">Ctrl + Enter to generate · your API key never leaves the server</p>
+      </form>
+    </section>
+
+    <!-- ===== Output ===== -->
+    <section class="card output-card" aria-labelledby="out-title" aria-live="polite">
+      <div class="out-head">
+        <h2 id="out-title">Result</h2>
+        <div class="out-meta" data-meta></div>
+        <button class="btn btn-ghost sm" data-copy disabled>Copy</button>
+      </div>
+      <div class="result" data-result>
+        <p class="placeholder">Pick a mode, type a topic or paste your notes, and press <strong>Generate</strong>.</p>
+      </div>
+
+      <div class="history">
+        <h3>This session</h3>
+        <ul data-history><li class="muted small">No requests yet.</li></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot wrap">StudyMate AI · Designed &amp; developed by <strong>Kritarth Sharma</strong> · Web Development using AI Lab, Experiment 9</footer>
+  <script src="app.js"></script>
+</body>
+</html>
