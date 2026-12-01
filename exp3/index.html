@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="StudyDesk — an interactive study planner built with plain JavaScript and DOM manipulation." />
+  <title>StudyDesk — Interactive Study Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ===== Student info bar (same on every experiment) ===== -->
+  <div class="lab-bar">
+    <div class="wrap lab-row">
+      <span><strong>Kritarth Sharma</strong><span class="sep">|</span>B.Tech CSE, JECRC University</span>
+      <span class="lab-exp">Experiment 3 · JavaScript &amp; DOM Manipulation</span>
+    </div>
+  </div>
+
+  <!-- ===== Page header ===== -->
+  <header class="top wrap">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">📚</span>
+      <div>
+        <h1>StudyDesk</h1>
+        <p class="muted">Plan today's study, track progress, stay focused.</p>
+      </div>
+    </div>
+    <div class="clock-box" aria-live="off">
+      <p class="greeting" data-greeting>Hello</p>
+      <p class="clock" data-clock>--:--:--</p>
+      <p class="muted small" data-date></p>
+    </div>
+  </header>
+
+  <main class="wrap layout">
+    <!-- ===== Left: tasks ===== -->
+    <section class="card tasks" aria-labelledby="tasks-title">
+      <div class="card-head">
+        <h2 id="tasks-title">Today's tasks</h2>
+        <span class="chip" data-count>0 tasks</span>
+      </div>
+
+      <!-- Add task form: submit → createElement → appendChild -->
+      <form class="add-form" data-add-form novalidate>
+        <label class="sr-only" for="task-input">New task</label>
+        <input id="task-input" data-task-input type="text" placeholder="e.g. Revise binary trees" maxlength="80" autocomplete="off" />
+        <label class="sr-only" for="subject-select">Subject</label>
+        <select id="subject-select" data-subject>
+          <option value="DSA">DSA</option>
+          <option value="DBMS">DBMS</option>
+          <option value="OS">OS</option>
+          <option value="Web">Web Dev</option>
+          <option value="Other">Other</option>
+        </select>
+        <button class="btn btn-primary" type="submit">Add</button>
+      </form>
+      <p class="form-error" data-form-error role="alert"></p>
+
+      <!-- Filter buttons + live search -->
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filter tasks" data-filters>
+          <button class="filter is-active" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter" data-filter="active" aria-pressed="false">Pending</button>
+          <button class="filter" data-filter="done" aria-pressed="false">Done</button>
+        </div>
+        <label class="sr-only" for="search">Search tasks</label>
+        <input id="search" class="search" data-search type="search" placeholder="Search…  (press /)" />
+      </div>
+
+      <!-- Task list: filled by JavaScript; clicks handled with event delegation -->
+      <ul class="task-list" data-list aria-live="polite"></ul>
+      <p class="empty" data-empty hidden>No tasks here. Add one above ☝️</p>
+
+      <div class="list-foot">
+        <span class="muted small">Tip: double-click a task to edit it.</span>
+        <button class="link-btn" data-clear-done>Clear completed</button>
+      </div>
+    </section>
+
+    <!-- ===== Right column ===== -->
+    <aside class="side">
+      <!-- Progress: style.width + textContent -->
+      <section class="card" aria-labelledby="progress-title">
+        <h2 id="progress-title">Progress</h2>
+        <p class="big" data-percent>0%</p>
+        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-bar-wrap>
+          <span class="bar-fill" data-bar></span>
+        </div>
+        <p class="muted small" data-progress-text>0 of 0 done</p>
+        <ul class="subject-stats" data-subject-stats></ul>
+      </section>
+
+      <!-- Focus timer: setInterval + textContent -->
+      <section class="card timer-card" aria-labelledby="timer-title">
+        <h2 id="timer-title">Focus timer</h2>
+        <div class="modes" role="group" aria-label="Timer length" data-modes>
+          <button class="mode is-active" data-minutes="25">25 min</button>
+          <button class="mode" data-minutes="15">15 min</button>
+          <button class="mode" data-minutes="5">Break 5</button>
+        </div>
+        <p class="timer" data-timer aria-live="polite">25:00</p>
+        <div class="timer-actions">
+          <button class="btn btn-primary" data-start>Start</button>
+          <button class="btn btn-ghost" data-reset>Reset</button>
+        </div>
+        <p class="muted small" data-sessions>Sessions completed: 0</p>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="foot wrap">
+    <p>StudyDesk · Designed &amp; developed by <strong>Kritarth Sharma</strong> · Web Development using AI Lab, Experiment 3</p>
+  </footer>
+
+  <!-- Toast message: created and removed with JavaScript -->
+  <div class="toast-area" data-toasts aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
