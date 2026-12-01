@@ -23,4 +23,7 @@ const noticeSchema = new mongoose.Schema(
   { timestamps: true, versionKey: false }
 );
 
+// [Exp14 PERF 3] the notice list is always "newest first" → index instead of an in-memory sort
+noticeSchema.index({ createdAt: -1 });
+
 export default mongoose.model('Notice', noticeSchema);

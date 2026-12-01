@@ -3,6 +3,7 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
+import compression from 'compression';
 import mongoose from 'mongoose';
 import bcrypt from 'bcryptjs';
 import { connectDB, disconnectDB } from './lib/db.js';
@@ -17,15 +18,47 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 4006);
 const app = express();
 
+// [Exp14 FIX 9] production must use a real secret, never the auto-generated dev one
+if (process.env.NODE_ENV === 'production' && !process.env.JWT_SECRET) {
+  throw new Error('JWT_SECRET must be set in production');
+}
+
+// [Exp14 FIX 4] Content-Security-Policy: only our own scripts; styles/fonts from Google Fonts
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self'",
+  "style-src 'self' https://fonts.googleapis.com",
+  "font-src https://fonts.gstatic.com",
+  "img-src 'self' data:",
+  "connect-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+].join('; ');
+
 app.set('trust proxy', 'loopback');
 app.disable('x-powered-by');
+app.use(compression());                               // [Exp14 PERF 1] gzip / brotli responses
 app.use(express.json({ limit: '20kb' }));
-app.use((req, res, next) => {                         // basic security headers
-  res.set({ 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'no-referrer' });
-  if (req.path.startsWith('/api')) console.log(`${new Date().toLocaleTimeString()} ${req.method} ${req.originalUrl}`);
+app.use((req, res, next) => {                         // security headers
+  res.set({
+    'Content-Security-Policy': CSP,
+    'X-Content-Type-Options': 'nosniff',
+    'X-Frame-Options': 'DENY',
+    'Referrer-Policy': 'no-referrer',
+    'Cross-Origin-Opener-Policy': 'same-origin',
+  });
+  if (req.path.startsWith('/api')) res.set('Cache-Control', 'no-store'); // personal data is never cached
+  if (req.path.startsWith('/api') && process.env.NODE_ENV !== 'test') console.log(`${new Date().toLocaleTimeString()} ${req.method} ${req.originalUrl}`);
   next();
 });
-app.use(express.static(path.join(__dirname, 'public')));
+// [Exp14 PERF 2] cache CSS/JS for 1 hour (ETag still revalidates), HTML always fresh
+app.use(express.static(path.join(__dirname, 'public'), {
+  setHeaders(res, file) {
+    res.set('Cache-Control', file.endsWith('.html') ? 'no-cache' : 'public, max-age=3600');
+  },
+}));
 
 app.get('/api/health', (_req, res) =>
   res.json({ status: 'ok', experiment: 6, db: mongoose.connection.readyState === 1 ? 'connected' : 'disconnected' })
@@ -38,6 +71,8 @@ app.use('/api', (_req, res) => res.status(404).json({ error: 'API route not foun
 // Central error handler — never leaks stack traces
 app.use((err, _req, res, _next) => {
   if (err.type === 'entity.parse.failed') return res.status(400).json({ error: 'Request body is not valid JSON' });
+  // [Exp14 FIX 5] body larger than 20 kb → 413, not a generic 500
+  if (err.type === 'entity.too.large') return res.status(413).json({ error: 'Request body is too large' });
   if (err.name === 'ValidationError') {
     const details = Object.fromEntries(Object.entries(err.errors).map(([k, e]) => [k, e.message]));
     return res.status(400).json({ error: 'Validation failed', details });
@@ -71,6 +106,7 @@ async function seed() {
 
 await connectDB();
 await User.syncIndexes();
+await Notice.syncIndexes();
 await seed();
 const server = app.listen(PORT, () => console.log(`[exp6] CampusBoard running → http://localhost:${PORT}`));
 
