@@ -14,6 +14,8 @@ const PORT = Number(process.env.PORT || 4010);
 const MAX_HISTORY = 12;               // messages remembered per session
 const SESSION_TTL = 30 * 60 * 1000;   // forget idle chats after 30 minutes
 const app = express();
+// on Render one proxy sits in front → per-visitor rate limits need the real IP
+if (process.env.RENDER) app.set('trust proxy', 1);
 
 app.disable('x-powered-by');
 app.use(express.json({ limit: '10kb' }));

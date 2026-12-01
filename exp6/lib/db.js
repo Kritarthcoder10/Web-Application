@@ -21,7 +21,8 @@ export async function connectDB() {
     uri = localServer.getUri('campusboard');
     console.log(`[db] MONGODB_URI not set → local MongoDB started (data in ${dbPath})`);
   }
-  await mongoose.connect(uri);
+  // Atlas: one cluster for all experiments, each in its own database
+  await mongoose.connect(uri, process.env.MONGODB_URI ? { dbName: 'campusboard', serverSelectionTimeoutMS: 15000 } : {});
   console.log(`[db] connected to ${mongoose.connection.name}`);
 }
 

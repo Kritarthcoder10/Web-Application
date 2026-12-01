@@ -37,7 +37,8 @@ const CSP = [
   "frame-ancestors 'none'",
 ].join('; ');
 
-app.set('trust proxy', 'loopback');
+// on Render exactly one proxy sits in front → req.ip is the real visitor (rate limits per user)
+app.set('trust proxy', process.env.RENDER ? 1 : 'loopback');
 app.disable('x-powered-by');
 app.use(compression());                               // [Exp14 PERF 1] gzip / brotli responses
 app.use(express.json({ limit: '20kb' }));
@@ -84,7 +85,8 @@ app.use((err, _req, res, _next) => {
 
 // Seed demo accounts + notices once (development/demo only)
 async function seed() {
-  if (process.env.NODE_ENV === 'production') return;
+  // production: only when SEED_DEMO=true (public lab demo on Render)
+  if (process.env.NODE_ENV === 'production' && process.env.SEED_DEMO !== 'true') return;
   let admin = null;
   for (const acc of DEMO_ACCOUNTS) {
     let u = await User.findOne({ email: acc.email });

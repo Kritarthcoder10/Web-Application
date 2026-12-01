@@ -9,6 +9,8 @@ import { generate, pickProvider, availableProviders, MODELS } from './lib/ai.js'
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 4009);
 const app = express();
+// on Render one proxy sits in front → per-visitor rate limits need the real IP
+if (process.env.RENDER) app.set('trust proxy', 1);
 
 app.disable('x-powered-by');
 app.use(express.json({ limit: '30kb' }));

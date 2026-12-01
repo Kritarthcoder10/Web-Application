@@ -1,4 +1,5 @@
-# Render Blueprint — deploys Exp 12 (PixelMuse) and Exp 15 (StudyHub AI) as Node.js web services.
+# Render Blueprint — every server experiment (Exp 5–12, 15) as its own free Node.js web service.
+# Exp 5–8 reuse the MongoDB Atlas URI of studyhub-kritarth (each app picks its own database name).
 # Render dashboard → New → Blueprint → pick this GitHub repo.
 services:
   - type: web
@@ -41,5 +42,131 @@ services:
       # Add these in the Render dashboard (never in this file):
       - key: MONGODB_URI
         sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+
+  - type: web
+    name: librarydesk-kritarth
+    runtime: node
+    plan: free
+    rootDir: exp5
+    buildCommand: npm ci --omit=optional
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: MONGODB_URI
+        fromService:
+          type: web
+          name: studyhub-kritarth
+          envVarKey: MONGODB_URI
+
+  - type: web
+    name: campusboard-kritarth
+    runtime: node
+    plan: free
+    rootDir: exp6
+    buildCommand: npm ci --omit=optional
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: MONGODB_URI
+        fromService:
+          type: web
+          name: studyhub-kritarth
+          envVarKey: MONGODB_URI
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SEED_DEMO
+        value: "true"
+
+  - type: web
+    name: placementhub-kritarth
+    runtime: node
+    plan: free
+    rootDir: exp7
+    buildCommand: npm ci --omit=optional
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: MONGODB_URI
+        fromService:
+          type: web
+          name: studyhub-kritarth
+          envVarKey: MONGODB_URI
+
+  - type: web
+    name: sms-kritarth
+    runtime: node
+    plan: free
+    rootDir: exp8
+    buildCommand: npm ci --omit=optional
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: MONGODB_URI
+        fromService:
+          type: web
+          name: studyhub-kritarth
+          envVarKey: MONGODB_URI
+
+  - type: web
+    name: studymate-kritarth
+    runtime: node
+    plan: free
+    rootDir: exp9
+    buildCommand: npm ci --omit=optional
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # optional, add in the dashboard
+      - key: GEMINI_API_KEY
+        sync: false
+
+  - type: web
+    name: juassist-kritarth
+    runtime: node
+    plan: free
+    rootDir: exp10
+    buildCommand: npm ci --omit=optional
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # optional, add in the dashboard
+      - key: GEMINI_API_KEY
+        sync: false
+
+  - type: web
+    name: postcraft-kritarth
+    runtime: node
+    plan: free
+    rootDir: exp11
+    buildCommand: npm ci --omit=optional
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # optional, add in the dashboard
       - key: GEMINI_API_KEY
         sync: false
