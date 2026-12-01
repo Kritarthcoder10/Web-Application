@@ -1,0 +1,18 @@
+{
+  "name": "exp12-pixelmuse",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Exp 12 — AI image generation and image captioning with public AI APIs (Kritarth Sharma)",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "dev": "node --env-file-if-exists=.env --watch server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="PixelMuse — AI image generation and image captioning with public AI APIs." />
+  <title>PixelMuse — AI Image Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="lab-bar">
+    <div class="wrap lab-row">
+      <span><strong>Kritarth Sharma</strong><span class="sep">|</span>B.Tech CSE, JECRC University</span>
+      <span class="lab-exp">Experiment 12 · AI Image Generation &amp; Image Captioning</span>
+    </div>
+  </div>
+
+  <header class="top wrap">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">🎨</span>
+      <div>
+        <h1>PixelMuse</h1>
+        <p class="muted">Turn words into pictures — and pictures into words.</p>
+      </div>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Studio">
+      <button class="tab is-active" role="tab" aria-selected="true" data-view-btn="generate">🖼️ Generate</button>
+      <button class="tab" role="tab" aria-selected="false" data-view-btn="caption">💬 Caption</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- ================= GENERATE ================= -->
+    <section data-view="generate">
+      <div class="layout">
+        <form class="card controls" data-gen-form novalidate>
+          <div class="field">
+            <div class="label-row">
+              <label for="prompt">Describe your image</label>
+              <button type="button" class="link-btn" data-enhance>✨ Enhance prompt</button>
+            </div>
+            <textarea id="prompt" name="prompt" rows="4" maxlength="600" placeholder="e.g. A lighthouse on a cliff at sunset" data-prompt></textarea>
+            <div class="under"><p class="err" data-err="prompt"></p><span class="muted small" data-count>0 / 600</span></div>
+            <div class="chips" data-ideas></div>
+          </div>
+
+          <fieldset class="field">
+            <legend>Style</legend>
+            <div class="styles" data-styles></div>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend>Aspect ratio</legend>
+            <div class="seg" data-aspects></div>
+          </fieldset>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="seed">Seed <span class="muted">(same seed = same image)</span></label>
+              <div class="seed-row">
+                <input id="seed" name="seed" type="number" min="1" max="999999" placeholder="random" data-seed />
+                <button type="button" class="icon-btn" data-dice title="Random seed" aria-label="Random seed">🎲</button>
+              </div>
+              <p class="err" data-err="seed"></p>
+            </div>
+            <div class="field">
+              <label for="provider">Provider</label>
+              <select id="provider" name="provider" data-provider>
+                <option value="auto">Auto</option>
+                <option value="pollinations">Pollinations (free)</option>
+                <option value="openai">OpenAI Images</option>
+                <option value="demo">Demo (offline)</option>
+              </select>
+            </div>
+          </div>
+
+          <button class="btn btn-primary full" type="submit" data-gen-btn>Generate image 🎨</button>
+          <p class="muted small center" data-gen-note>Free generation through Pollinations — no API key needed (free tier: 1 new image every 45 seconds).</p>
+        </form>
+
+        <section class="card result" aria-live="polite">
+          <div class="frame" data-frame>
+            <div class="empty" data-empty>
+              <span aria-hidden="true">🖼️</span>
+              <p>Your image will appear here.</p>
+            </div>
+            <div class="skeleton" data-skeleton hidden><span>Painting your image…</span><small data-timer>0 s</small></div>
+            <img alt="" data-img hidden />
+          </div>
+          <div class="meta" data-meta></div>
+          <p class="final" data-final hidden></p>
+          <div class="actions" data-img-actions hidden>
+            <a class="btn btn-ghost sm" data-download href="#">⬇ Download</a>
+            <button class="btn btn-ghost sm" data-copy-prompt>Copy prompt</button>
+            <button class="btn btn-ghost sm" data-variation>🔁 New variation</button>
+            <button class="btn btn-ghost sm" data-to-caption>💬 Caption this image</button>
+          </div>
+          <p class="err" data-gen-error></p>
+        </section>
+      </div>
+
+      <section class="card gallery-card">
+        <div class="card-head"><h2>Gallery</h2><span class="muted small" data-gallery-count></span></div>
+        <ul class="gallery" data-gallery></ul>
+      </section>
+    </section>
+
+    <!-- ================= CAPTION ================= -->
+    <section data-view="caption" hidden>
+      <div class="layout">
+        <div class="card">
+          <label class="drop" data-drop tabindex="0">
+            <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-file hidden />
+            <span class="drop-icon" aria-hidden="true">📤</span>
+            <strong>Drop an image here, click to choose, or paste (Ctrl+V)</strong>
+            <span class="muted small">PNG · JPG · WEBP · GIF — up to 4 MB</span>
+          </label>
+          <figure class="cap-preview" data-cap-figure hidden>
+            <img alt="Uploaded image preview" data-cap-img />
+            <figcaption class="muted small" data-cap-info></figcaption>
+          </figure>
+          <p class="err" data-cap-error></p>
+        </div>
+
+        <div class="card">
+          <fieldset class="field">
+            <legend>What do you need?</legend>
+            <div class="seg" data-modes>
+              <button type="button" class="is-active" data-mode="caption">Caption</button>
+              <button type="button" data-mode="describe">Description</button>
+              <button type="button" data-mode="alt">Alt-text ♿</button>
+              <button type="button" data-mode="hashtags">Hashtags</button>
+            </div>
+          </fieldset>
+          <button class="btn btn-primary full" data-cap-btn disabled>Write caption 💬</button>
+          <p class="muted small center" data-cap-note></p>
+          <div class="cap-out" data-cap-out hidden>
+            <div class="meta" data-cap-meta></div>
+            <div class="cap-text" data-cap-text></div>
+            <button class="btn btn-ghost sm" data-cap-copy>Copy</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot wrap">PixelMuse · Designed &amp; developed by <strong>Kritarth Sharma</strong> · Web Development using AI Lab, Experiment 12</footer>
+  <script src="app.js"></script>
+</body>
+</html>
