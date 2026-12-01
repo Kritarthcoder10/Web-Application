@@ -1,0 +1,86 @@
+{
+  "app": "Exp 6 — CampusBoard (Express + MongoDB + bcrypt + JWT)",
+  "measuredOn": "2026-12-01",
+  "findings": [
+    {
+      "id": "F1", "owasp": "A03 Injection / input validation", "severity": "High",
+      "title": "No length limit on email and name",
+      "found": "Security test sent a 15 000-character crafted email: the account was created (HTTP 201) and stored.",
+      "cause": "validateRegister only ran a regex; it never checked length (the model's maxlength on name was not reached because the email check came first).",
+      "fix": "Reject emails over 254 characters before the regex and names over 60 characters (routes/auth.js).",
+      "test": "[A03] ReDoS: a 15 000-character crafted email is answered quickly"
+    },
+    {
+      "id": "F2", "owasp": "A07 Authentication failures", "severity": "Medium",
+      "title": "Login response time revealed which emails are registered",
+      "found": "Unknown email answered in 2.9 ms, known email (wrong password) in 81.8 ms — the message was the same but the timing was not.",
+      "cause": "bcrypt.compare (slow on purpose) only ran when the user existed.",
+      "fix": "Always run one bcrypt comparison — against a dummy hash when the user does not exist.",
+      "test": "[A07] login does not reveal whether an email exists (same message AND similar time)"
+    },
+    {
+      "id": "F3", "owasp": "A04 Insecure design", "severity": "Medium",
+      "title": "No rate limit on registration",
+      "found": "25 accounts were created in a row from one IP.",
+      "cause": "Only login had brute-force protection.",
+      "fix": "Allow at most 10 new accounts per IP per 15 minutes (429 after that).",
+      "test": "[A04] registration is rate-limited (no mass account creation)"
+    },
+    {
+      "id": "F4", "owasp": "A05 Security misconfiguration", "severity": "Medium",
+      "title": "No Content-Security-Policy header",
+      "found": "Header check: content-security-policy missing. The JWT is kept in localStorage, so any XSS could steal it.",
+      "cause": "Only nosniff, X-Frame-Options and Referrer-Policy were set.",
+      "fix": "Strict CSP (scripts only from self, fonts from Google Fonts, frame-ancestors none) + Cross-Origin-Opener-Policy; Cache-Control: no-store on API responses.",
+      "test": "[A05] security headers are set (CSP, nosniff, frame, referrer)"
+    },
+    {
+      "id": "F5", "owasp": "A05 Security misconfiguration", "severity": "Low",
+      "title": "Oversized request body returned 500",
+      "found": "A 30 KB register body got HTTP 500 \"Something went wrong\" instead of 413.",
+      "cause": "The error handler did not map express.json's entity.too.large error.",
+      "fix": "Return 413 Request body is too large.",
+      "test": "[A05] oversized request body is refused (413)"
+    },
+    {
+      "id": "F6", "owasp": "Best practice (Lighthouse)", "severity": "Low",
+      "title": "Console error on every page load",
+      "found": "Lighthouse: \"Browser errors were logged to the console\" (Best Practices 96).",
+      "cause": "No favicon, so the browser's /favicon.ico request returned 404.",
+      "fix": "Inline SVG favicon in index.html (Best Practices 100).",
+      "test": "Lighthouse Best Practices"
+    },
+    {
+      "id": "F7", "owasp": "Code review", "severity": "Low",
+      "title": "Failed-login map could grow forever",
+      "found": "Review of routes/auth.js: entries were only deleted when the same email logged in again.",
+      "cause": "No clean-up of old entries — memory grows with every new email tried.",
+      "fix": "Clean up expired entries every 10 minutes.",
+      "test": "Code review"
+    },
+    {
+      "id": "F8", "owasp": "A02 Cryptographic failures", "severity": "Low",
+      "title": "Production could start with an auto-generated JWT secret",
+      "found": "Review of lib/db.js: without JWT_SECRET the server silently creates a development secret.",
+      "cause": "Development convenience applied in every environment.",
+      "fix": "Refuse to start when NODE_ENV=production and JWT_SECRET is missing.",
+      "test": "Code review"
+    }
+  ],
+  "performance": [
+    { "change": "compression middleware", "effect": "HTML 9.5 KB → 2.9 KB, CSS 9.9 KB → 2.8 KB, JS 14.7 KB → 4.8 KB over the network (~70 % smaller)" },
+    { "change": "Cache-Control for CSS/JS (1 hour), no-cache for HTML, no-store for API", "effect": "repeat visits reuse CSS/JS; personal API data is never cached" },
+    { "change": "index on notices.createdAt", "effect": "newest-first list uses the index instead of sorting in memory" }
+  ],
+  "passed": [
+    "npm audit: 0 known vulnerabilities in dependencies",
+    "NoSQL operator injection in login is rejected",
+    "JWT alg:none, wrong-secret and expired tokens are rejected",
+    "role cannot be set during registration (mass assignment)",
+    "students get 403 on admin routes",
+    "password hashes never appear in responses",
+    "errors do not leak stack traces",
+    "notices are rendered with textContent (no stored XSS)",
+    "brute-force lock after 5 wrong passwords"
+  ]
+}

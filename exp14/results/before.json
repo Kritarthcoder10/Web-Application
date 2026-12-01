@@ -1,0 +1,226 @@
+{
+  "label": "before",
+  "date": "2026-12-01T17:16:22.706Z",
+  "app": "Exp 6 — CampusBoard",
+  "tests": [
+    {
+      "suite": "api",
+      "name": "health endpoint answers 200",
+      "pass": true,
+      "message": null
+    },
+    {
+      "suite": "api",
+      "name": "register → 201 with a token; same email again → 409",
+      "pass": true,
+      "message": null
+    },
+    {
+      "suite": "api",
+      "name": "register validation → 400 with a message per field",
+      "pass": true,
+      "message": null
+    },
+    {
+      "suite": "api",
+      "name": "login with the right password → 200, wrong password → 401",
+      "pass": true,
+      "message": null
+    },
+    {
+      "suite": "api",
+      "name": "GET /api/auth/me needs a token",
+      "pass": true,
+      "message": null
+    },
+    {
+      "suite": "api",
+      "name": "student can read notices but cannot post them",
+      "pass": true,
+      "message": null
+    },
+    {
+      "suite": "api",
+      "name": "admin can post and delete a notice",
+      "pass": true,
+      "message": null
+    },
+    {
+      "suite": "api",
+      "name": "admin user management: list, cannot delete self",
+      "pass": true,
+      "message": null
+    },
+    {
+      "suite": "api",
+      "name": "static page is served with the student name bar",
+      "pass": true,
+      "message": null
+    },
+    {
+      "suite": "security",
+      "name": "[A03] NoSQL operator injection in login is rejected",
+      "pass": true,
+      "message": null
+    },
+    {
+      "suite": "security",
+      "name": "[A03] ReDoS: a 15 000-character crafted email is answered quickly",
+      "pass": false,
+      "message": "Expected values to be strictly equal:&#10;&#10;201 !== 400"
+    },
+    {
+      "suite": "security",
+      "name": "[A07] JWT with &quot;alg: none&quot; is rejected",
+      "pass": true,
+      "message": null
+    },
+    {
+      "suite": "security",
+      "name": "[A07] JWT signed with a different secret is rejected",
+      "pass": true,
+      "message": null
+    },
+    {
+      "suite": "security",
+      "name": "[A07] expired JWT is rejected",
+      "pass": true,
+      "message": null
+    },
+    {
+      "suite": "security",
+      "name": "[A07] login does not reveal whether an email exists (same message AND similar time)",
+      "pass": false,
+      "message": "unknown e-mail answered in 2.9 ms vs known 81.8 ms — the timing difference reveals which accounts exist"
+    },
+    {
+      "suite": "security",
+      "name": "[A07] brute force: 6th wrong password for one account is blocked (429)",
+      "pass": true,
+      "message": null
+    },
+    {
+      "suite": "security",
+      "name": "[A04] registration is rate-limited (no mass account creation)",
+      "pass": false,
+      "message": "25 sign-ups in a row were all accepted"
+    },
+    {
+      "suite": "security",
+      "name": "[A01] a student cannot make themself admin (mass assignment on register)",
+      "pass": true,
+      "message": null
+    },
+    {
+      "suite": "security",
+      "name": "[A01] student token cannot list or delete users",
+      "pass": true,
+      "message": null
+    },
+    {
+      "suite": "security",
+      "name": "[A02] password hash never appears in any API response",
+      "pass": true,
+      "message": null
+    },
+    {
+      "suite": "security",
+      "name": "[A05] security headers are set (CSP, nosniff, frame, referrer)",
+      "pass": false,
+      "message": "Expected values to be strictly deep-equal:&#10;+ actual - expected&#10;&#10;+ [&#10;+   'content-security-policy'&#10;+ ]&#10;- []"
+    },
+    {
+      "suite": "security",
+      "name": "[A05] errors never leak stack traces or file paths",
+      "pass": true,
+      "message": null
+    },
+    {
+      "suite": "security",
+      "name": "[A05] oversized request body is refused (413)",
+      "pass": false,
+      "message": "Expected values to be strictly equal:&#10;&#10;500 !== 413"
+    },
+    {
+      "suite": "security",
+      "name": "[A03] front end renders notices with textContent, not innerHTML (no stored XSS)",
+      "pass": true,
+      "message": null
+    },
+    {
+      "suite": "unit",
+      "name": "User.toSafeJSON never contains the password hash",
+      "pass": true,
+      "message": null
+    },
+    {
+      "suite": "unit",
+      "name": "User model rejects an invalid email and an unknown role",
+      "pass": true,
+      "message": null
+    },
+    {
+      "suite": "unit",
+      "name": "requireRole(&quot;admin&quot;) blocks a student with 403",
+      "pass": true,
+      "message": null
+    },
+    {
+      "suite": "unit",
+      "name": "requireRole(&quot;admin&quot;) lets an admin through",
+      "pass": true,
+      "message": null
+    },
+    {
+      "suite": "unit",
+      "name": "signToken puts only id, role and name in a 1-hour HS256 token",
+      "pass": true,
+      "message": null
+    }
+  ],
+  "audit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "lighthouse": {
+    "performance": 86,
+    "accessibility": 100,
+    "best-practices": 96,
+    "seo": 100
+  },
+  "webVitals": {
+    "First Contentful Paint": "1.7 s",
+    "Largest Contentful Paint": "1.7 s",
+    "Total Blocking Time": "0 ms",
+    "Cumulative Layout Shift": "0.015",
+    "issues": [
+      "First Contentful Paint",
+      "Browser errors were logged to the console",
+      "Largest Contentful Paint element",
+      "Eliminate render-blocking resources",
+      "Network dependency tree",
+      "Render blocking requests"
+    ]
+  },
+  "latency": {
+    "GET /api/notices": {
+      "p50": 4.6,
+      "p95": 6.7,
+      "bytes": 6349
+    },
+    "GET /api/auth/me": {
+      "p50": 1.7,
+      "p95": 3.6,
+      "bytes": 234
+    }
+  },
+  "caching": {
+    "style.css Cache-Control": "public, max-age=0",
+    "style.css Content-Encoding": "(none)",
+    "index.html Content-Encoding": "(none)"
+  }
+}

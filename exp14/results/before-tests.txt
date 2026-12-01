@@ -1,0 +1,129 @@
+✔ health endpoint answers 200 (2782.5835ms)
+✔ register → 201 with a token; same email again → 409 (89.5696ms)
+✔ register validation → 400 with a message per field (3.7235ms)
+✔ login with the right password → 200, wrong password → 401 (165.3374ms)
+✔ GET /api/auth/me needs a token (8.2305ms)
+✔ student can read notices but cannot post them (19.0176ms)
+✔ admin can post and delete a notice (9.5753ms)
+✔ admin user management: list, cannot delete self (8.1531ms)
+✔ static page is served with the student name bar (3.9434ms)
+✔ [A03] NoSQL operator injection in login is rejected (1794.5191ms)
+✖ [A03] ReDoS: a 15 000-character crafted email is answered quickly (89.0974ms)
+✔ [A07] JWT with "alg: none" is rejected (3.9556ms)
+✔ [A07] JWT signed with a different secret is rejected (4.5177ms)
+✔ [A07] expired JWT is rejected (3.3164ms)
+✖ [A07] login does not reveal whether an email exists (same message AND similar time) (340.944ms)
+✔ [A07] brute force: 6th wrong password for one account is blocked (429) (15.5307ms)
+✖ [A04] registration is rate-limited (no mass account creation) (2167.0191ms)
+✔ [A01] a student cannot make themself admin (mass assignment on register) (82.772ms)
+✔ [A01] student token cannot list or delete users (5.9825ms)
+✔ [A02] password hash never appears in any API response (97.5118ms)
+✖ [A05] security headers are set (CSP, nosniff, frame, referrer) (4.8448ms)
+✔ [A05] errors never leak stack traces or file paths (3.634ms)
+✖ [A05] oversized request body is refused (413) (3.0588ms)
+✔ [A03] front end renders notices with textContent, not innerHTML (no stored XSS) (0.7051ms)
+(node:1572) [MONGOOSE] Warning: Mongoose: `Document.prototype.validateSync()` is deprecated and will be removed in Mongoose 10. Use `Document.prototype.validate()` instead.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ User.toSafeJSON never contains the password hash (4.505ms)
+✔ User model rejects an invalid email and an unknown role (2.6833ms)
+✔ requireRole("admin") blocks a student with 403 (0.2625ms)
+✔ requireRole("admin") lets an admin through (0.1363ms)
+✔ signToken puts only id, role and name in a 1-hour HS256 token (2.9494ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 24
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9470.6837
+
+✖ failing tests:
+
+test at tests\security.test.mjs:25:1
+✖ [A03] ReDoS: a 15 000-character crafted email is answered quickly (89.0974ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 400
+  
+      at TestContext.<anonymous> (file:///C:/Users/Kritarth/webdev-lab/exp14/tests/security.test.mjs:28:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\security.test.mjs:51:1
+✖ [A07] login does not reveal whether an email exists (same message AND similar time) (340.944ms)
+  AssertionError [ERR_ASSERTION]: unknown e-mail answered in 2.9 ms vs known 81.8 ms — the timing difference reveals which accounts exist
+      at TestContext.<anonymous> (file:///C:/Users/Kritarth/webdev-lab/exp14/tests/security.test.mjs:60:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\security.test.mjs:69:1
+✖ [A04] registration is rate-limited (no mass account creation) (2167.0191ms)
+  AssertionError [ERR_ASSERTION]: 25 sign-ups in a row were all accepted
+      at TestContext.<anonymous> (file:///C:/Users/Kritarth/webdev-lab/exp14/tests/security.test.mjs:75:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\security.test.mjs:98:1
+✖ [A05] security headers are set (CSP, nosniff, frame, referrer) (4.8448ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'content-security-policy'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///C:/Users/Kritarth/webdev-lab/exp14/tests/security.test.mjs:102:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'content-security-policy' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\security.test.mjs:112:1
+✖ [A05] oversized request body is refused (413) (3.0588ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  500 !== 413
+  
+      at TestContext.<anonymous> (file:///C:/Users/Kritarth/webdev-lab/exp14/tests/security.test.mjs:114:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 413,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
