@@ -1,0 +1,27 @@
+{
+  "name": "exp7-placementhub-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Exp 7 — RESTful API with OpenAPI docs and Postman tests (Kritarth Sharma)",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test:postman": "newman run postman/PlacementHub.postman_collection.json -e postman/PlacementHub.postman_environment.json"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "mongoose": "^9.13.1",
+    "swagger-ui-express": "^5.0.1"
+  },
+  "optionalDependencies": {
+    "mongodb-memory-server": "^11.4.0"
+  },
+  "devDependencies": {
+    "newman": "^6.2.1"
+  }
+}

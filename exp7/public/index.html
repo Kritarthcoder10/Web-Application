@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="PlacementHub — a documented REST API for campus job openings, tested with Postman." />
+  <title>PlacementHub API — Overview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="lab-bar">
+    <div class="wrap lab-row">
+      <span><strong>Kritarth Sharma</strong><span class="sep">|</span>B.Tech CSE, JECRC University</span>
+      <span class="lab-exp">Experiment 7 · RESTful API · Postman · API Documentation</span>
+    </div>
+  </div>
+
+  <header class="top wrap">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">💼</span>
+      <div>
+        <h1>PlacementHub API</h1>
+        <p class="muted">A REST API for campus placement &amp; internship openings — documented with OpenAPI and tested with Postman.</p>
+      </div>
+    </div>
+    <span class="status" data-status>Checking API…</span>
+  </header>
+
+  <main class="wrap">
+    <!-- Quick links -->
+    <section class="links">
+      <a class="link-card" href="/api-docs">
+        <span class="lc-icon">📘</span>
+        <strong>Swagger UI</strong>
+        <span class="muted">Interactive docs — try every endpoint</span>
+      </a>
+      <a class="link-card" href="/api/openapi.json" target="_blank" rel="noopener">
+        <span class="lc-icon">🧾</span>
+        <strong>OpenAPI 3.0 JSON</strong>
+        <span class="muted">Raw specification file</span>
+      </a>
+      <a class="link-card" href="/postman/PlacementHub.postman_collection.json" download>
+        <span class="lc-icon">📮</span>
+        <strong>Postman collection</strong>
+        <span class="muted">16 requests with tests · v2.1</span>
+      </a>
+      <a class="link-card" href="/postman/PlacementHub.postman_environment.json" download>
+        <span class="lc-icon">⚙️</span>
+        <strong>Postman environment</strong>
+        <span class="muted">baseUrl + jobId variables</span>
+      </a>
+    </section>
+
+    <div class="grid">
+      <!-- Endpoint table -->
+      <section class="card">
+        <h2>Endpoints</h2>
+        <div class="table-wrap">
+          <table class="endpoints">
+            <thead><tr><th>Method</th><th>Route</th><th>Purpose</th><th>Success</th><th>Errors</th></tr></thead>
+            <tbody>
+              <tr><td><span class="m get">GET</span></td><td><code>/api/health</code></td><td>API + DB status</td><td>200</td><td>—</td></tr>
+              <tr><td><span class="m get">GET</span></td><td><code>/api/jobs</code></td><td>List · filter · search · sort · page</td><td>200</td><td>400</td></tr>
+              <tr><td><span class="m post">POST</span></td><td><code>/api/jobs</code></td><td>Create a job</td><td>201 + Location</td><td>400, 409</td></tr>
+              <tr><td><span class="m get">GET</span></td><td><code>/api/jobs/:id</code></td><td>Read one job</td><td>200</td><td>400, 404</td></tr>
+              <tr><td><span class="m put">PUT</span></td><td><code>/api/jobs/:id</code></td><td>Replace a job</td><td>200</td><td>400, 404, 409</td></tr>
+              <tr><td><span class="m patch">PATCH</span></td><td><code>/api/jobs/:id</code></td><td>Update some fields</td><td>200</td><td>400, 404</td></tr>
+              <tr><td><span class="m del">DELETE</span></td><td><code>/api/jobs/:id</code></td><td>Delete a job</td><td>204</td><td>400, 404</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Query parameters for <code>GET /api/jobs</code></h3>
+        <ul class="params">
+          <li><code>search</code> company, role or skill</li>
+          <li><code>type</code> Internship | Full-time</li>
+          <li><code>status</code> open | closed</li>
+          <li><code>minCtc</code> minimum CTC (LPA)</li>
+          <li><code>cgpa</code> show jobs I am eligible for</li>
+          <li><code>sort</code> deadline | -ctc | company | newest</li>
+          <li><code>page</code>, <code>limit</code> pagination (max 50)</li>
+        </ul>
+      </section>
+
+      <!-- Live request tester -->
+      <section class="card">
+        <h2>Live request</h2>
+        <p class="muted small">Build a GET request and see the real JSON response.</p>
+        <form class="tester" data-tester>
+          <label>Type
+            <select name="type"><option value="">Any</option><option>Internship</option><option>Full-time</option></select>
+          </label>
+          <label>My CGPA
+            <input name="cgpa" type="number" step="0.01" min="0" max="10" placeholder="e.g. 8.98" />
+          </label>
+          <label>Sort
+            <select name="sort"><option value="deadline">deadline</option><option value="-ctc">-ctc</option><option value="company">company</option><option value="newest">newest</option></select>
+          </label>
+          <label>Search
+            <input name="search" placeholder="java, react…" />
+          </label>
+          <button class="btn btn-primary" type="submit">Send</button>
+        </form>
+        <p class="req-line"><span class="m get">GET</span> <code data-req-url>/api/jobs</code> <span class="code" data-req-status></span></p>
+        <ul class="jobs" data-jobs></ul>
+        <details>
+          <summary>Raw JSON response</summary>
+          <pre class="json" data-json></pre>
+        </details>
+      </section>
+    </div>
+
+    <!-- How to test with Postman -->
+    <section class="card steps-card">
+      <h2>Testing with Postman</h2>
+      <ol class="steps">
+        <li>Open Postman → <strong>Import</strong> → choose both files from the <code>postman/</code> folder (or download them above).</li>
+        <li>Select the <strong>PlacementHub — Local</strong> environment (top-right).</li>
+        <li>Right-click the collection → <strong>Run collection</strong> → Run. All requests run in order and every test shows pass / fail.</li>
+        <li>From the terminal the same tests run with Newman: <code>npm run test:postman</code></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="foot wrap">PlacementHub API · Designed &amp; developed by <strong>Kritarth Sharma</strong> · Web Development using AI Lab, Experiment 7</footer>
+  <script src="app.js"></script>
+</body>
+</html>

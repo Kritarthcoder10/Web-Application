@@ -1,0 +1,22 @@
+/* Swagger UI themed to match the lab's warm UI + student name bar */
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=DM+Sans:wght@400;500;700&display=swap');
+
+html { color-scheme: light; }
+body { background: #fffaf2; margin: 0; }
+.swagger-ui, .swagger-ui .info .title, .swagger-ui .opblock-tag { font-family: "DM Sans", system-ui, sans-serif; }
+.swagger-ui .info .title { font-family: "Bricolage Grotesque", sans-serif; color: #1f2328; }
+.swagger-ui .topbar { display: none; }               /* replaced by our name bar */
+.swagger-ui .info { margin: 28px 0 16px; }
+.swagger-ui .info a { color: #c8442a; }
+.swagger-ui .scheme-container { background: #fff; box-shadow: 0 10px 30px rgba(31, 35, 40, .06); border-radius: 14px; }
+.swagger-ui .opblock { border-radius: 12px; box-shadow: none; }
+.swagger-ui .opblock .opblock-summary { border-radius: 12px; }
+.swagger-ui .btn.execute { background: #c8442a; border-color: #c8442a; }
+.swagger-ui .btn.authorize { color: #1f6b4e; border-color: #1f6b4e; }
+
+/* name bar injected by swagger-namebar.js */
+.lab-bar { position: sticky; top: 0; z-index: 50; background: #1f2328; color: rgba(255, 255, 255, .85); font: 14px/1.4 "DM Sans", system-ui, sans-serif; }
+.lab-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; max-width: 1460px; margin: 0 auto; padding: 8px 20px; }
+.lab-bar strong { color: #fff; }
+.lab-bar a { color: #f2b233; text-decoration: none; font-weight: 700; }
+.lab-bar .sep { opacity: .4; margin: 0 8px; }
