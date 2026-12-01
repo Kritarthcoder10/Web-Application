@@ -1,0 +1,53 @@
+### v1 raw responses (captured 01 Dec 2026 16:48)
+
+$ GET /api/students/abc123
+ 
+ 
+ 
+ 
+ Error 
+ 
+ 
+ CastError: Cast to ObjectId failed for value &quot;abc123&quot; (type string) at path &quot;_id&quot; for model &quot;Student&quot; &nbsp; &nbsp;at SchemaObjectId.cast (C:\Users\Kritarth\webdev-lab\exp8\node_modules\mongoose\lib\schema\objectId.js:252:11) &nbsp; &nbsp;at SchemaType.applySetters (C:\Users\Kritarth\webdev-lab\exp8\node_modules\mongoose\lib\schemaType.js:1407:12)
+
+$ GET /api/students/stats
+ 
+ 
+ 
+ 
+ Error 
+ 
+ 
+ CastError: Cast to ObjectId failed for value &quot;stats&quot; (type string) at path &quot;_id&quot; for model &quot;Student&quot; &nbsp; &nbsp;at SchemaObjectId.cast (C:\Users\Kritarth\webdev-lab\exp8\node_modules\mongoose\lib\schema\objectId.js:252:11) &nbsp; &nbsp;at SchemaTy
+
+$ POST /api/students  (duplicate rollNo 25BCS1021)
+ 
+ 
+ 
+ 
+ Error 
+ 
+ 
+ MongoServerError: E11000 duplicate key error collection: sms_v1.students index: rollNo_1 dup key: { rollNo: &quot;25BCS1021&quot; } &nbsp; &nbsp;at InsertOneOperation.handleOk (C:\Users\Kritarth\webdev-lab\exp8\node_modules\mongoose\node_modules\mongodb\lib\operations\insert.js:55:19) &nbsp; &nbsp;at executeOperationWithRetries (C:\Users\Kritarth\webdev-lab\exp8\node_modules\m
+
+$ GET /api/students?search=([
+ 
+ 
+ 
+ 
+ Error 
+ 
+ 
+ SyntaxError: Invalid regular expression: /([/i: Unterminated character class &nbsp; &nbsp;at new RegExp (&lt;anonymous&gt;) &nbsp; &nbsp;at file:///C:/Users/Kritarth/webdev-lab/exp8/debugging/students.v1.js:15:39 &nbsp; &nbsp;at Layer.handleRequest (C:\Users\Kritarth\webdev-lab\
+
+$ GET /api/students?limit=100000  → rows returned:
+60
+
+$ GET /api/students?sort=name&limit=3  page=0 vs page=1
+page=0 -> ['Aarav Choudhary', 'Aarav Kumawat', 'Aarav Mehta']
+page=1 -> ['Aditya Kumawat', 'Aditya Rathore', 'Aditya Sharma']   (first 3 names are skipped)
+
+$ PATCH cgpa 15 on a student, then read it back
+PATCH ? HTTP 200
+stored cgpa now: 15
+(restored to 7.74)

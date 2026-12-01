@@ -1,0 +1,18 @@
+✔ happy path: list returns data + meta (38.3566ms)
+✔ BUG 1: malformed id returns 400 JSON (not a 500 crash) (3.4129ms)
+✔ BUG 2: duplicate roll number returns 409 with a clear message (6.2105ms)
+✔ BUG 3: invalid body returns 400 with per-field details (4.4148ms)
+✔ BUG 4: GET /stats reaches the stats handler (6.5189ms)
+✔ BUG 5: special characters in search do not crash the server (6.6859ms)
+✔ BUG 6: limit is capped and unknown sort keys are rejected (10.6128ms)
+✔ BUG 7: page 1 starts with the first record (11.3978ms)
+✔ BUG 8: PATCH validates values (cgpa 15 rejected) (9.3965ms)
+✔ delete returns 204 and the record is gone (10.6517ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 311.199

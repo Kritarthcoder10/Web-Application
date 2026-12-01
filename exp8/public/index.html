@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Student Management System — MongoDB + Express.js, debugged and optimized with AI help." />
+  <title>Student Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="lab-bar">
+    <div class="wrap lab-row">
+      <span><strong>Kritarth Sharma</strong><span class="sep">|</span>B.Tech CSE, JECRC University</span>
+      <span class="lab-exp">Experiment 8 · Student Management System · Debugging &amp; Optimization</span>
+    </div>
+  </div>
+
+  <header class="top wrap">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">🎓</span>
+      <div>
+        <h1>Student Management System</h1>
+        <p class="muted">MongoDB + Express.js · indexed queries, aggregation stats, validated updates.</p>
+      </div>
+    </div>
+    <span class="status" data-status>Checking API…</span>
+  </header>
+
+  <main class="wrap">
+    <!-- Stats (GET /api/students/stats — one aggregation) -->
+    <section class="stats" aria-label="Summary">
+      <div class="stat"><strong data-s-total>–</strong><span>Students</span></div>
+      <div class="stat"><strong data-s-cgpa>–</strong><span>Average CGPA</span></div>
+      <div class="stat"><strong data-s-att>–</strong><span>Avg attendance</span></div>
+      <div class="stat warn"><strong data-s-def>–</strong><span>Below 75% attendance</span></div>
+      <div class="stat topper"><strong data-s-top>–</strong><span data-s-top-sub>Topper</span></div>
+    </section>
+
+    <section class="card chart-card" aria-labelledby="chart-title">
+      <div class="card-head"><h2 id="chart-title">Branch-wise strength &amp; average CGPA</h2><span class="badge get">$group aggregation</span></div>
+      <div class="bars" data-bars></div>
+    </section>
+
+    <div class="layout">
+      <!-- List -->
+      <section class="card" aria-labelledby="list-title">
+        <div class="card-head"><h2 id="list-title">Students</h2><span class="muted small" data-page-info></span></div>
+        <div class="toolbar">
+          <input type="search" placeholder="Search name, email or roll no…" data-q aria-label="Search" />
+          <select data-branch aria-label="Branch"><option value="">All branches</option><option>CSE</option><option>IT</option><option>ECE</option><option>ME</option><option>CE</option></select>
+          <select data-year aria-label="Year"><option value="">All years</option><option value="1">1st year</option><option value="2">2nd year</option><option value="3">3rd year</option><option value="4">4th year</option></select>
+          <select data-sort aria-label="Sort">
+            <option value="name">Name A–Z</option><option value="-cgpa">CGPA high → low</option><option value="cgpa">CGPA low → high</option>
+            <option value="attendance">Attendance low → high</option><option value="rollNo">Roll no.</option><option value="newest">Newest</option>
+          </select>
+          <label class="toggle"><input type="checkbox" data-def /> Defaulters only</label>
+        </div>
+        <div class="table-wrap">
+          <table class="students">
+            <thead><tr><th>Roll no.</th><th>Name</th><th>Branch</th><th>Year</th><th>CGPA</th><th>Attendance</th><th></th></tr></thead>
+            <tbody data-rows></tbody>
+          </table>
+        </div>
+        <p class="empty" data-empty hidden>No students match these filters.</p>
+        <div class="pager">
+          <button class="btn btn-ghost sm" data-prev>← Prev</button>
+          <span class="muted small" data-page>Page 1</span>
+          <button class="btn btn-ghost sm" data-next>Next →</button>
+        </div>
+      </section>
+
+      <div class="side">
+        <!-- Add / edit -->
+        <section class="card" aria-labelledby="form-title">
+          <div class="card-head"><h2 id="form-title" data-form-title>Add student</h2><span class="badge" data-form-method>POST</span></div>
+          <form data-form novalidate>
+            <div class="field"><label for="f-name">Full name</label><input id="f-name" name="name" /><p class="err" data-err="name"></p></div>
+            <div class="row-2">
+              <div class="field"><label for="f-roll">Roll no.</label><input id="f-roll" name="rollNo" placeholder="23BCS1234" /><p class="err" data-err="rollNo"></p></div>
+              <div class="field"><label for="f-branch">Branch</label><select id="f-branch" name="branch"><option value="">Choose…</option><option>CSE</option><option>IT</option><option>ECE</option><option>ME</option><option>CE</option></select><p class="err" data-err="branch"></p></div>
+            </div>
+            <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" /><p class="err" data-err="email"></p></div>
+            <div class="row-3">
+              <div class="field"><label for="f-year">Year</label><select id="f-year" name="year"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option></select><p class="err" data-err="year"></p></div>
+              <div class="field"><label for="f-cgpa">CGPA</label><input id="f-cgpa" name="cgpa" type="number" step="0.01" min="0" max="10" /><p class="err" data-err="cgpa"></p></div>
+              <div class="field"><label for="f-att">Attend. %</label><input id="f-att" name="attendance" type="number" min="0" max="100" value="100" /><p class="err" data-err="attendance"></p></div>
+            </div>
+            <p class="form-msg" data-form-msg role="alert"></p>
+            <div class="actions">
+              <button class="btn btn-primary" type="submit" data-submit>Add student</button>
+              <button class="btn btn-ghost" type="button" data-cancel hidden>Cancel</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Query diagnostics (explain) -->
+        <section class="card diag" aria-labelledby="diag-title">
+          <div class="card-head"><h2 id="diag-title">Query diagnostics</h2><span class="badge get">explain()</span></div>
+          <p class="muted small">How MongoDB runs the list query for the current filters.</p>
+          <div class="diag-verdict" data-diag-verdict>…</div>
+          <dl class="diag-list">
+            <dt>Plan</dt><dd data-diag-plan>–</dd>
+            <dt>Keys examined</dt><dd data-diag-keys>–</dd>
+            <dt>Docs examined</dt><dd data-diag-docs>–</dd>
+            <dt>Returned</dt><dd data-diag-ret>–</dd>
+            <dt>Time</dt><dd data-diag-time>–</dd>
+          </dl>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot wrap">Student Management System · Designed &amp; developed by <strong>Kritarth Sharma</strong> · Web Development using AI Lab, Experiment 8</footer>
+  <div class="toast-area" data-toasts aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

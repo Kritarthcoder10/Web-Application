@@ -1,0 +1,24 @@
+{
+  "name": "exp8-student-management",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Exp 8 — Student Management System with MongoDB + Express, AI-assisted debugging and optimization (Kritarth Sharma)",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "start:v1": "node server.js --v1",
+    "test": "node --test --test-reporter=spec \"tests/*.test.mjs\"",
+    "bench": "node bench/benchmark.mjs"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "mongoose": "^9.13.1"
+  },
+  "optionalDependencies": {
+    "mongodb-memory-server": "^11.4.0"
+  }
+}

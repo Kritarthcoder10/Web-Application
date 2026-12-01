@@ -1,0 +1,185 @@
+✔ happy path: list returns data + meta (43.4531ms)
+✖ BUG 1: malformed id returns 400 JSON (not a 500 crash) (7.1036ms)
+✖ BUG 2: duplicate roll number returns 409 with a clear message (7.1525ms)
+✖ BUG 3: invalid body returns 400 with per-field details (5.188ms)
+✖ BUG 4: GET /stats reaches the stats handler (3.6233ms)
+✖ BUG 5: special characters in search do not crash the server (3.8254ms)
+✖ BUG 6: limit is capped and unknown sort keys are rejected (12.4963ms)
+✖ BUG 7: page 1 starts with the first record (11.7441ms)
+✖ BUG 8: PATCH validates values (cgpa 15 rejected) (6.8349ms)
+✖ delete returns 204 and the record is gone (6.6413ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 1
+ℹ fail 9
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 282.3979
+
+✖ failing tests:
+
+test at tests\api.test.mjs:42:1
+✖ BUG 1: malformed id returns 400 JSON (not a 500 crash) (7.1036ms)
+  AssertionError [ERR_ASSERTION]: got 500
+  
+  500 !== 400
+  
+      at TestContext.<anonymous> (file:///C:/Users/Kritarth/webdev-lab/exp8/tests/api.test.mjs:44:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\api.test.mjs:48:1
+✖ BUG 2: duplicate roll number returns 409 with a clear message (7.1525ms)
+  AssertionError [ERR_ASSERTION]: got 500
+  
+  500 !== 409
+  
+      at TestContext.<anonymous> (file:///C:/Users/Kritarth/webdev-lab/exp8/tests/api.test.mjs:50:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\api.test.mjs:55:1
+✖ BUG 3: invalid body returns 400 with per-field details (5.188ms)
+  AssertionError [ERR_ASSERTION]: got 500
+  
+  500 !== 400
+  
+      at TestContext.<anonymous> (file:///C:/Users/Kritarth/webdev-lab/exp8/tests/api.test.mjs:57:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\api.test.mjs:61:1
+✖ BUG 4: GET /stats reaches the stats handler (3.6233ms)
+  AssertionError [ERR_ASSERTION]: got 500
+  
+  500 !== 200
+  
+      at TestContext.<anonymous> (file:///C:/Users/Kritarth/webdev-lab/exp8/tests/api.test.mjs:63:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\api.test.mjs:67:1
+✖ BUG 5: special characters in search do not crash the server (3.8254ms)
+  AssertionError [ERR_ASSERTION]: got 500
+  
+  500 !== 200
+  
+      at TestContext.<anonymous> (file:///C:/Users/Kritarth/webdev-lab/exp8/tests/api.test.mjs:69:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\api.test.mjs:72:1
+✖ BUG 6: limit is capped and unknown sort keys are rejected (12.4963ms)
+  AssertionError [ERR_ASSERTION]: got 200
+  
+  200 !== 400
+  
+      at TestContext.<anonymous> (file:///C:/Users/Kritarth/webdev-lab/exp8/tests/api.test.mjs:76:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\api.test.mjs:79:1
+✖ BUG 7: page 1 starts with the first record (11.7441ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '6b0eace6323790545fe90bd8'
+  - '6b0eace6323790545fe90be2'
+                           ^
+  
+      at TestContext.<anonymous> (file:///C:/Users/Kritarth/webdev-lab/exp8/tests/api.test.mjs:82:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '6b0eace6323790545fe90bd8',
+    expected: '6b0eace6323790545fe90be2',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\api.test.mjs:85:1
+✖ BUG 8: PATCH validates values (cgpa 15 rejected) (6.8349ms)
+  AssertionError [ERR_ASSERTION]: got 200
+  
+  200 !== 400
+  
+      at TestContext.<anonymous> (file:///C:/Users/Kritarth/webdev-lab/exp8/tests/api.test.mjs:87:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\api.test.mjs:92:1
+✖ delete returns 204 and the record is gone (6.6413ms)
+  AssertionError [ERR_ASSERTION]: got 200
+  
+  200 !== 204
+  
+      at TestContext.<anonymous> (file:///C:/Users/Kritarth/webdev-lab/exp8/tests/api.test.mjs:95:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 204,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
