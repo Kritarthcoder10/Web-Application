@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="About ByteClub — our mission, how we work and the core team." />
+  <title>ByteClub — About</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="about">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="lab-bar">
+      <div class="wrap lab-row">
+        <span><strong>Kritarth Sharma</strong><span class="sep">|</span>B.Tech CSE, JECRC University</span>
+        <span class="lab-exp">Experiment 4 · Multi-page Website with Forms &amp; Validation</span>
+      </div>
+    </div>
+    <nav class="nav" aria-label="Main">
+      <div class="wrap nav-row">
+        <a class="logo" href="index.html"><span class="logo-mark">&lt;/&gt;</span><span class="logo-text">ByteClub</span></a>
+        <button class="menu-btn" data-menu-btn aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">☰</button>
+        <ul class="nav-links" id="nav-links" data-nav-links>
+          <li><a href="index.html" data-nav="home">Home</a></li>
+          <li><a href="events.html" data-nav="events">Events</a></li>
+          <li><a href="about.html" data-nav="about">About</a></li>
+          <li><a href="register.html" data-nav="register" class="nav-cta">Join the club</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="wrap">
+        <p class="kicker">About us</p>
+        <h1>A club built by students, for students</h1>
+        <p class="muted" style="max-width:60ch">ByteClub started in 2024 with eight friends solving problems together after class.
+          Today it is a community of 350+ students who learn by building real things.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:8px">
+      <div class="wrap">
+        <div class="grid grid-3">
+          <article class="card"><div class="icon">🎯</div><h3>Our mission</h3><p>Make every member confident enough to build a project and clear a technical interview.</p></article>
+          <article class="card"><div class="icon">🤝</div><h3>Peer learning</h3><p>Seniors mentor juniors. Everyone teaches one thing they know well.</p></article>
+          <article class="card"><div class="icon">🌱</div><h3>Open to all</h3><p>Any branch, any year. You only need a laptop and curiosity.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <p class="kicker">How it works</p>
+        <h2>Your first month at ByteClub</h2>
+        <ol class="steps">
+          <li><strong>Register online</strong> — fill the form on the Join page (takes a minute).</li>
+          <li><strong>Get added to the group</strong> — we share the event calendar and resources.</li>
+          <li><strong>Attend a workshop</strong> — start with Git 101 or Web Dev from Zero.</li>
+          <li><strong>Join a contest or hack night</strong> — practise with friends and track your progress.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <p class="kicker">Team</p>
+        <h2>Core team</h2>
+        <div class="grid grid-4">
+          <article class="card member"><div class="avatar">AM</div><h3>Aman Mehta</h3><p>President</p></article>
+          <article class="card member"><div class="avatar">SR</div><h3>Sara Rizvi</h3><p>Events lead</p></article>
+          <article class="card member"><div class="avatar">VK</div><h3>Vivek Kumar</h3><p>Tech lead</p></article>
+          <article class="card member"><div class="avatar">NP</div><h3>Neha Pareek</h3><p>Design &amp; outreach</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div><h3>ByteClub</h3><p>A student-run coding club for learning, building and shipping code together.</p></div>
+      <div><h3>Pages</h3><ul><li><a href="index.html">Home</a></li><li><a href="events.html">Events</a></li><li><a href="about.html">About</a></li><li><a href="register.html">Register</a></li></ul></div>
+      <div>
+        <h3>Newsletter</h3>
+        <form class="news-form" data-news-form novalidate>
+          <input type="email" placeholder="you@example.com" aria-label="Email for newsletter" />
+          <button type="submit">Subscribe</button>
+        </form>
+        <p class="news-msg" data-news-msg role="status"></p>
+      </div>
+    </div>
+    <div class="footer-bottom">Designed &amp; developed by <strong>Kritarth Sharma</strong> · Web Development using AI Lab, Experiment 4</div>
+  </footer>
+
+  <script src="js/validation.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

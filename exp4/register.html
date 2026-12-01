@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Register for ByteClub membership and events." />
+  <title>ByteClub — Join the club</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="register">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="lab-bar">
+      <div class="wrap lab-row">
+        <span><strong>Kritarth Sharma</strong><span class="sep">|</span>B.Tech CSE, JECRC University</span>
+        <span class="lab-exp">Experiment 4 · Multi-page Website with Forms &amp; Validation</span>
+      </div>
+    </div>
+    <nav class="nav" aria-label="Main">
+      <div class="wrap nav-row">
+        <a class="logo" href="index.html"><span class="logo-mark">&lt;/&gt;</span><span class="logo-text">ByteClub</span></a>
+        <button class="menu-btn" data-menu-btn aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">☰</button>
+        <ul class="nav-links" id="nav-links" data-nav-links>
+          <li><a href="index.html" data-nav="home">Home</a></li>
+          <li><a href="events.html" data-nav="events">Events</a></li>
+          <li><a href="about.html" data-nav="about">About</a></li>
+          <li><a href="register.html" data-nav="register" class="nav-cta">Join the club</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="wrap">
+        <p class="kicker">Join the club</p>
+        <h1>Member registration</h1>
+        <p class="muted">Fields marked <span style="color:var(--chili)">*</span> are required. Errors appear as you leave each field.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:8px">
+      <div class="wrap form-layout">
+        <!-- ===== Registration form ===== -->
+        <div class="card">
+          <form id="register-form" novalidate data-register-form>
+            <p class="form-summary" data-summary role="alert" hidden></p>
+            <div class="form-grid">
+              <div class="field">
+                <label for="name">Full name <span class="req">*</span></label>
+                <input id="name" name="name" type="text" autocomplete="name" aria-describedby="name-error" />
+                <p class="error" id="name-error"></p>
+              </div>
+              <div class="field">
+                <label for="roll">Roll number <span class="req">*</span></label>
+                <input id="roll" name="roll" type="text" placeholder="23BCS1234" autocomplete="off" aria-describedby="roll-error" />
+                <p class="error" id="roll-error"></p>
+              </div>
+              <div class="field">
+                <label for="email">Email <span class="req">*</span></label>
+                <input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-error" />
+                <p class="error" id="email-error"></p>
+              </div>
+              <div class="field">
+                <label for="phone">Mobile number <span class="req">*</span></label>
+                <input id="phone" name="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="10 digits" aria-describedby="phone-error" />
+                <p class="error" id="phone-error"></p>
+              </div>
+              <div class="field">
+                <label for="year">Year <span class="req">*</span></label>
+                <select id="year" name="year" aria-describedby="year-error">
+                  <option value="">Choose…</option>
+                  <option>1st year</option><option>2nd year</option><option>3rd year</option><option>4th year</option>
+                </select>
+                <p class="error" id="year-error"></p>
+              </div>
+              <div class="field">
+                <label for="branch">Branch <span class="req">*</span></label>
+                <select id="branch" name="branch" aria-describedby="branch-error">
+                  <option value="">Choose…</option>
+                  <option>CSE</option><option>IT</option><option>ECE</option><option>ME</option><option>Other</option>
+                </select>
+                <p class="error" id="branch-error"></p>
+              </div>
+
+              <fieldset class="field full" aria-describedby="events-error">
+                <legend>Events you want to join <span class="req">*</span></legend>
+                <div class="checks">
+                  <label class="check"><input type="checkbox" name="events" value="dsa-sprint" /> DSA Sprint</label>
+                  <label class="check"><input type="checkbox" name="events" value="web-workshop" /> Web Dev from Zero</label>
+                  <label class="check"><input type="checkbox" name="events" value="git-101" /> Git &amp; GitHub 101</label>
+                  <label class="check"><input type="checkbox" name="events" value="ai-talk" /> AI Tools Talk</label>
+                  <label class="check"><input type="checkbox" name="events" value="hack-night" /> Winter Hack Night</label>
+                  <label class="check"><input type="checkbox" name="events" value="cp-contest" /> CP Marathon</label>
+                </div>
+                <p class="error" id="events-error"></p>
+              </fieldset>
+
+              <div class="field full">
+                <label for="why">Why do you want to join? <span class="req">*</span></label>
+                <textarea id="why" name="why" maxlength="300" aria-describedby="why-error why-count"></textarea>
+                <span class="counter" id="why-count" data-counter>0 / 300</span>
+                <p class="error" id="why-error"></p>
+              </div>
+
+              <div class="field full">
+                <label class="agree"><input type="checkbox" id="agree" name="agree" aria-describedby="agree-error" /> I agree to follow the club's code of conduct.</label>
+                <p class="error" id="agree-error"></p>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Submit registration</button>
+              <button class="btn btn-ghost" type="reset">Clear form</button>
+            </div>
+          </form>
+
+          <!-- Success panel (shown after a valid submit) -->
+          <div class="success" data-success hidden>
+            <div class="tick">✓</div>
+            <h2 style="margin:0">You're in, <span data-success-name></span>!</h2>
+            <p class="muted">Your registration was received. Here is what you submitted:</p>
+            <dl data-success-list></dl>
+            <button class="btn btn-ghost" type="button" data-again>Register another student</button>
+          </div>
+        </div>
+
+        <!-- ===== Side info ===== -->
+        <aside class="card">
+          <h3>Before you register</h3>
+          <ul class="info-list">
+            <li>✅ Membership is free for all students.</li>
+            <li>📅 You can join any number of events.</li>
+            <li>📧 Confirmation reaches your email within a day.</li>
+            <li>🔒 Your details are only used by the club team.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div><h3>ByteClub</h3><p>A student-run coding club for learning, building and shipping code together.</p></div>
+      <div><h3>Pages</h3><ul><li><a href="index.html">Home</a></li><li><a href="events.html">Events</a></li><li><a href="about.html">About</a></li><li><a href="register.html">Register</a></li></ul></div>
+      <div>
+        <h3>Newsletter</h3>
+        <form class="news-form" data-news-form novalidate>
+          <input type="email" placeholder="you@example.com" aria-label="Email for newsletter" />
+          <button type="submit">Subscribe</button>
+        </form>
+        <p class="news-msg" data-news-msg role="status"></p>
+      </div>
+    </div>
+    <div class="footer-bottom">Designed &amp; developed by <strong>Kritarth Sharma</strong> · Web Development using AI Lab, Experiment 4</div>
+  </footer>
+
+  <script src="js/validation.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/register.js"></script>
+</body>
+</html>

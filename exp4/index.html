@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="ByteClub — a student coding club: workshops, contests and hack nights." />
+  <title>ByteClub — Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="home">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ===== Shared header (same on all 4 pages) ===== -->
+  <header class="site-header">
+    <div class="lab-bar">
+      <div class="wrap lab-row">
+        <span><strong>Kritarth Sharma</strong><span class="sep">|</span>B.Tech CSE, JECRC University</span>
+        <span class="lab-exp">Experiment 4 · Multi-page Website with Forms &amp; Validation</span>
+      </div>
+    </div>
+    <nav class="nav" aria-label="Main">
+      <div class="wrap nav-row">
+        <a class="logo" href="index.html"><span class="logo-mark">&lt;/&gt;</span><span class="logo-text">ByteClub</span></a>
+        <button class="menu-btn" data-menu-btn aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">☰</button>
+        <ul class="nav-links" id="nav-links" data-nav-links>
+          <li><a href="index.html" data-nav="home">Home</a></li>
+          <li><a href="events.html" data-nav="events">Events</a></li>
+          <li><a href="about.html" data-nav="about">About</a></li>
+          <li><a href="register.html" data-nav="register" class="nav-cta">Join the club</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div>
+            <span class="pill">💻 Student coding club · Est. 2024</span>
+            <h1>Learn, build and <span>ship code</span> together.</h1>
+            <p class="lead">ByteClub runs weekly workshops, coding contests and hack nights for students who want to
+              get better at programming — from first “Hello World” to placement-ready projects.</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="register.html">Join the club →</a>
+              <a class="btn btn-ghost" href="events.html">See upcoming events</a>
+            </div>
+          </div>
+<pre class="code-card" aria-label="Small code sample"><span class="c">// every Friday at ByteClub</span>
+<span class="k">const</span> member = {
+  name: <span class="s">"you"</span>,
+  skills: [<span class="s">"DSA"</span>, <span class="s">"Web"</span>, <span class="s">"Git"</span>],
+};
+
+<span class="k">while</span> (member.curious) {
+  learn(); build(); share();
+}</pre>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><strong>350+</strong><span>members</span></div>
+          <div class="stat"><strong>40+</strong><span>events held</span></div>
+          <div class="stat"><strong>12</strong><span>hackathon teams</span></div>
+          <div class="stat"><strong>Free</strong><span>to join</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What we do -->
+    <section class="section">
+      <div class="wrap">
+        <p class="kicker">What we do</p>
+        <h2>Three ways to grow with us</h2>
+        <div class="grid grid-3">
+          <article class="card"><div class="icon">🛠️</div><h3>Hands-on workshops</h3><p>Short, practical sessions on Git, web development, DSA patterns and more.</p></article>
+          <article class="card"><div class="icon">🏆</div><h3>Coding contests</h3><p>Monthly contests with a campus leaderboard — great practice for placements.</p></article>
+          <article class="card"><div class="icon">🚀</div><h3>Hack nights</h3><p>Form a team, pick a problem, and build a working project in one evening.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Upcoming events preview -->
+    <section class="section section-alt">
+      <div class="wrap">
+        <p class="kicker">Coming up</p>
+        <h2>Next three events</h2>
+        <div class="grid grid-3">
+          <article class="card event">
+            <div class="event-top"><span class="date">12 Dec</span><span class="type">Contest</span></div>
+            <h3>DSA Sprint</h3><p>90-minute contest — arrays, strings and two pointers.</p>
+            <a class="btn btn-ghost" href="register.html?event=dsa-sprint">Register</a>
+          </article>
+          <article class="card event">
+            <div class="event-top"><span class="date">18 Dec</span><span class="type">Workshop</span></div>
+            <h3>Web Dev from Zero</h3><p>Build and deploy your first website with HTML, CSS and JS.</p>
+            <a class="btn btn-ghost" href="register.html?event=web-workshop">Register</a>
+          </article>
+          <article class="card event">
+            <div class="event-top"><span class="date">10 Jan</span><span class="type">Hack night</span></div>
+            <h3>Winter Hack Night</h3><p>6 hours, teams of 3, one problem statement. Snacks included.</p>
+            <a class="btn btn-ghost" href="register.html?event=hack-night">Register</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section">
+      <div class="wrap">
+        <div class="cta">
+          <div><h2>Ready to write better code?</h2><p class="muted" style="margin:6px 0 0">Membership is free for all students.</p></div>
+          <a class="btn btn-primary" href="register.html">Register now</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Shared footer with newsletter form ===== -->
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div>
+        <h3>ByteClub</h3>
+        <p>A student-run coding club for learning, building and shipping code together.</p>
+      </div>
+      <div>
+        <h3>Pages</h3>
+        <ul><li><a href="index.html">Home</a></li><li><a href="events.html">Events</a></li><li><a href="about.html">About</a></li><li><a href="register.html">Register</a></li></ul>
+      </div>
+      <div>
+        <h3>Newsletter</h3>
+        <form class="news-form" data-news-form novalidate>
+          <input id="news-email" type="email" placeholder="you@example.com" aria-label="Email for newsletter" />
+          <button type="submit">Subscribe</button>
+        </form>
+        <p class="news-msg" data-news-msg role="status"></p>
+      </div>
+    </div>
+    <div class="footer-bottom">Designed &amp; developed by <strong>Kritarth Sharma</strong> · Web Development using AI Lab, Experiment 4</div>
+  </footer>
+
+  <script src="js/validation.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
