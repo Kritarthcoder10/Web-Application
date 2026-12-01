@@ -1,0 +1,24 @@
+# dependencies
+node_modules/
+
+# secrets and local config — NEVER commit
+.env
+.env.*
+!.env.example
+
+# local databases, generated secrets, generated files
+.data/
+generated/
+dist/
+
+# logs and OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# editor / tool folders
+.vscode/
+.idea/
+.vercel/
+coverage/
