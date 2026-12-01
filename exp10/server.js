@@ -90,6 +90,8 @@ function demoReply(message, s) {
 }
 
 // ---------- routes ----------
+// the lab portal (another origin) reads this to show a live status dot
+app.use('/api/health', (_req, res, next) => { res.set('Access-Control-Allow-Origin', '*'); next(); });
 app.get('/api/health', (_req, res) => res.json({ status: 'ok', experiment: 10 }));
 
 app.get('/api/chat/config', (_req, res) => {

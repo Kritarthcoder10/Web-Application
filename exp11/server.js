@@ -24,6 +24,8 @@ function rateLimit(req, res, next) {
   list.push(now); hits.set(req.ip, list); next();
 }
 
+// the lab portal (another origin) reads this to show a live status dot
+app.use('/api/health', (_req, res, next) => { res.set('Access-Control-Allow-Origin', '*'); next(); });
 app.get('/api/health', (_req, res) => res.json({ status: 'ok', experiment: 11 }));
 
 app.get('/api/content/config', (_req, res) => {
