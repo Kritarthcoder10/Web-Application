@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="JU Assist — an unofficial AI helpdesk chatbot about JECRC University, Jaipur (student lab project)." />
+  <title>JU Assist — JECRC University Helpdesk (student project)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="lab-bar">
+    <div class="wrap lab-row">
+      <span><strong>Kritarth Sharma</strong><span class="sep">|</span>B.Tech CSE, JECRC University</span>
+      <span class="lab-exp">Experiment 10 · AI Chatbot for a College Website (Generative AI API)</span>
+    </div>
+  </div>
+
+  <!-- notice: this is not the official website -->
+  <div class="notice-bar" role="note">
+    <div class="wrap">⚠️ <strong>Unofficial student lab project.</strong> Information is from
+      <a href="https://jecrcuniversity.edu.in" target="_blank" rel="noopener">jecrcuniversity.edu.in</a>
+      (checked 1 Dec 2026). Always confirm on the official website.</div>
+  </div>
+
+  <header class="site-nav">
+    <div class="wrap nav-row">
+      <a class="logo" href="#top"><span class="logo-mark">JU</span><span><strong>JU Assist</strong> <small>JECRC University helpdesk</small></span></a>
+      <nav aria-label="Main">
+        <a href="#schools">Schools</a><a href="#admissions">Admissions</a><a href="#campus">Campus</a><a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="pill">🎓 JECRC University · Jaipur</span>
+          <h1>Questions about <span>JECRC University?</span></h1>
+          <p class="lead">Ask JU Assist about admissions, programmes, entrance exams, hostel, transport, placements and campus life — answers come with a link to the official page.</p>
+          <div class="actions">
+            <button class="btn btn-primary" data-open-chat>💬 Ask JU Assist</button>
+            <a class="btn btn-ghost" href="https://jecrcuniversity.edu.in" target="_blank" rel="noopener">Official website ↗</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <p class="hc-title">Quick facts (official site)</p>
+          <ul>
+            <li><strong>UGC-recognised</strong> private university, est. under the JECRC University Act, 2012</li>
+            <li><strong>32-acre</strong> campus at Sitapura Extension, Jaipur</li>
+            <li><strong>2,104+</strong> on-campus offers in 2025-26 (university figure)</li>
+            <li>Helpline <strong>1800-120-5616</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="schools">
+      <h2>Schools &amp; programmes</h2>
+      <div class="grid">
+        <article class="card"><h3>⚙️ Engineering &amp; Technology</h3><p>B.Tech CSE (AI &amp; Data Science, Cyber Security, Cloud Computing…), Civil, ECE, Mechanical · M.Tech</p></article>
+        <article class="card"><h3>💻 Computer Applications</h3><p>BCA and MCA with several specialisations</p></article>
+        <article class="card"><h3>📈 Jaipur School of Business</h3><p>BBA, B.Com, MBA</p></article>
+        <article class="card"><h3>⚖️ School of Law</h3><p>B.A. / B.Sc. / BBA LL.B (Hons.), LL.M</p></article>
+        <article class="card"><h3>🎨 Jaipur School of Design</h3><p>B.Des (Fashion, Interior, Jewellery, Game Art &amp; Animation), BVA, M.Des</p></article>
+        <article class="card"><h3>🔬 Sciences &amp; more</h3><p>Sciences, Humanities, Mass Communication, Economics, Hospitality, Allied Health, Ph.D.</p></article>
+      </div>
+    </section>
+
+    <section class="section wrap" id="admissions">
+      <h2>How admission works</h2>
+      <ol class="steps">
+        <li>Fill the online application</li><li>Note your application number</li><li>Counselling with original documents</li><li>Document verification</li><li>Fee payment → seat allotted</li>
+      </ol>
+      <p class="muted small">Per the official site, admissions for AY 2026-27 are closed. Entrance basis: JEE Main / CUET-UG for B.Tech, CLAT for law, CAT / MAT / XAT for MBA, portfolio for design.</p>
+    </section>
+
+    <section class="section wrap" id="campus">
+      <h2>Campus life</h2>
+      <div class="grid">
+        <article class="card"><h3>🏠 Hostels</h3><p>Separate boys and girls hostels, apartment-style rooms, AC and non-AC options.</p></article>
+        <article class="card"><h3>🚌 Transport</h3><p>University-run bus fleet across Jaipur (paid).</p></article>
+        <article class="card"><h3>🎭 Clubs</h3><p>Cultural clubs, technical communities, MUN, NCC, NSS, Maker Space.</p></article>
+      </div>
+    </section>
+
+    <section class="section wrap" id="contact">
+      <div class="cta">
+        <div><h2>Need an official answer?</h2><p>Helpline 1800-120-5616 · admission@jecrcu.edu.in</p></div>
+        <button class="btn btn-primary" data-open-chat>Chat with JU Assist</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">JU Assist — an unofficial chatbot about JECRC University · Designed &amp; developed by <strong>Kritarth Sharma</strong> · Web Development using AI Lab, Experiment 10</footer>
+
+  <!-- ===== Chat widget ===== -->
+  <button class="launcher" data-launcher aria-label="Open chat with JU Assist" aria-expanded="false">
+    <span class="launcher-icon" aria-hidden="true">💬</span>
+    <span class="dot" data-dot aria-hidden="true"></span>
+  </button>
+
+  <section class="chat" data-chat role="dialog" aria-modal="false" aria-labelledby="chat-title" hidden>
+    <header class="chat-head">
+      <div class="bot-avatar" aria-hidden="true">JU</div>
+      <div class="chat-title">
+        <h2 id="chat-title">JU Assist · JECRC University</h2>
+        <p data-chat-status><span class="online"></span>Online</p>
+      </div>
+      <button class="icon-btn" data-reset title="Start a new chat" aria-label="Start a new chat">↺</button>
+      <button class="icon-btn" data-close title="Close chat" aria-label="Close chat">✕</button>
+    </header>
+
+    <ol class="messages" data-messages aria-live="polite"></ol>
+
+    <div class="suggest" data-suggest></div>
+
+    <form class="composer" data-composer>
+      <label class="sr-only" for="chat-input">Your question</label>
+      <textarea id="chat-input" rows="1" maxlength="500" placeholder="Ask about admissions, hostel, placements…" data-input></textarea>
+      <button class="send" type="submit" aria-label="Send" data-send>➤</button>
+    </form>
+    <p class="disclaimer">Unofficial student project. Answers can be wrong or out of date — confirm on jecrcuniversity.edu.in.</p>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

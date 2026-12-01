@@ -1,0 +1,95 @@
+// Shared AI provider layer — OpenAI, Google Gemini, or a local demo fallback.
+// Uses Node's built-in fetch (no SDKs). API keys are read on the server only.
+//
+// Provider choice: explicit request → AI_PROVIDER env → whichever key exists → demo.
+
+const OPENAI_URL = 'https://api.openai.com/v1/chat/completions';
+const GEMINI_URL = (model) => `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+const TIMEOUT_MS = Number(process.env.AI_TIMEOUT_MS || 45000);
+
+export const MODELS = {
+  openai: process.env.OPENAI_MODEL || 'gpt-5.4-mini',
+  gemini: process.env.GEMINI_MODEL || 'gemini-3.8-flash',
+  demo: 'local-demo',
+};
+
+export function availableProviders() {
+  return {
+    openai: Boolean(process.env.OPENAI_API_KEY),
+    gemini: Boolean(process.env.GEMINI_API_KEY),
+    demo: true,
+  };
+}
+
+export function pickProvider(requested) {
+  const has = availableProviders();
+  if (requested && requested !== 'auto') {
+    if (!has[requested]) {
+      const err = new Error(`${requested} is not configured on the server (add its API key to .env)`);
+      err.status = 400;
+      throw err;
+    }
+    return requested;
+  }
+  const envChoice = process.env.AI_PROVIDER;
+  if (envChoice && has[envChoice]) return envChoice;
+  if (has.gemini) return 'gemini';
+  if (has.openai) return 'openai';
+  return 'demo';
+}
+
+class ProviderError extends Error {
+  constructor(message, status = 502) { super(message); this.status = status; }
+}
+
+async function postJson(url, headers, body) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
+  try {
+    const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify(body), signal: ctrl.signal });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const msg = data?.error?.message || `HTTP ${res.status}`;
+      // Gemini answers 400 "API key not valid" for a wrong key; OpenAI answers 401
+      if (res.status === 401 || res.status === 403 || /api key/i.test(msg)) throw new ProviderError('The AI provider rejected the API key — check it in .env', 502);
+      if (res.status === 429) throw new ProviderError('The AI provider rate limit or quota was reached — wait a minute and try again', 429);
+      if (res.status === 404) throw new ProviderError(`Model not found — check the model name in .env (${msg})`, 502);
+      throw new ProviderError(`AI provider error: ${msg}`, 502);
+    }
+    return data;
+  } catch (e) {
+    if (e.name === 'AbortError') throw new ProviderError('The AI provider took too long to answer', 504);
+    if (e instanceof ProviderError) throw e;
+    throw new ProviderError('Could not reach the AI provider (network error)', 502);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+// messages: [{ role: 'user' | 'assistant', content }]
+export async function generate({ provider, system, messages, maxTokens = 800, demo }) {
+  const started = Date.now();
+  let text;
+  if (provider === 'openai') {
+    const data = await postJson(OPENAI_URL, { Authorization: `Bearer ${process.env.OPENAI_API_KEY}` }, {
+      model: MODELS.openai,
+      messages: [{ role: 'system', content: system }, ...messages],
+      // newer models count internal reasoning in this budget, so leave headroom
+      max_completion_tokens: Math.max(2048, maxTokens * 3),
+    });
+    text = data.choices?.[0]?.message?.content;
+  } else if (provider === 'gemini') {
+    const data = await postJson(GEMINI_URL(MODELS.gemini), { 'x-goog-api-key': process.env.GEMINI_API_KEY }, {
+      systemInstruction: { parts: [{ text: system }] },
+      contents: messages.map((m) => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] })),
+      generationConfig: { maxOutputTokens: Math.max(2048, maxTokens * 3) },
+    });
+    if (data.promptFeedback?.blockReason) throw new ProviderError('The request was blocked by the provider safety filter', 400);
+    text = data.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('');
+  } else {
+    await new Promise((r) => setTimeout(r, 400 + Math.random() * 400)); // feels like a real call
+    text = demo();
+  }
+  if (!text || !text.trim()) throw new ProviderError('The AI returned an empty answer — try again or shorten the request', 502);
+  return { text: text.trim(), provider, model: MODELS[provider], demo: provider === 'demo', ms: Date.now() - started };
+}
