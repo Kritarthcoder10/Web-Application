@@ -29,12 +29,26 @@
     open.href = e.url;
     open.textContent = e.kind === 'docs' ? 'Open repository ↗' : 'Open experiment ↗';
     node.querySelector('.src').href = e.source || `${window.GH}/exp${e.n}`;
+    const full = new URL(e.url, location.origin).href;
+    const urlText = node.querySelector('.url-text');
+    urlText.href = full;
+    urlText.textContent = full.replace(/^https:\/\//, '').replace(/\/$/, '');
+    node.querySelector('.copy').dataset.url = full;
     const st = node.querySelector('[data-status]');
     if (isServer(e)) st.dataset.n = e.n; else st.remove();
     return node;
   }
 
   grid.replaceChildren(...EXP.map(card));
+
+  // ----- copy link -----
+  grid.addEventListener('click', async (ev) => {
+    const b = ev.target.closest('.copy');
+    if (!b) return;
+    try { await navigator.clipboard.writeText(b.dataset.url); b.textContent = '✅'; }
+    catch { b.textContent = '⚠️'; }
+    setTimeout(() => { b.textContent = '📋'; }, 1500);
+  });
 
   // ----- filter chips -----
   const chips = document.querySelector('[data-chips]');

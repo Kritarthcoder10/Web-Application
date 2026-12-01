@@ -74,7 +74,12 @@ h1 span { color: var(--chili); }
 .about { margin: 0 0 12px; color: var(--muted); font-size: .93rem; }
 .tags { list-style: none; padding: 0; margin: 0 0 14px; display: flex; flex-wrap: wrap; gap: 6px; }
 .tags li { padding: 2px 9px; border-radius: 8px; background: var(--sand); font-size: .78rem; font-weight: 600; color: #6b5a3c; }
-.links { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.url { display: flex; align-items: center; gap: 6px; margin: auto 0 12px; padding: 6px 6px 6px 12px; background: var(--cream); border: 1px dashed var(--line); border-radius: 10px; }
+.url-text { flex: 1; min-width: 0; overflow-wrap: anywhere; font: 600 .82rem ui-monospace, "Cascadia Code", Consolas, monospace; color: var(--ink); text-decoration: none; }
+.url-text:hover { color: var(--chili); text-decoration: underline; }
+.copy { flex: none; width: 32px; height: 28px; border: 1px solid var(--line); border-radius: 8px; background: #fff; cursor: pointer; font-size: .9rem; }
+.copy:hover { border-color: var(--turmeric); }
+.links { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .open { font-weight: 700; color: var(--leaf); text-decoration: none; }
 .open:hover { text-decoration: underline; }
 .src { font-size: .85rem; color: var(--muted); }

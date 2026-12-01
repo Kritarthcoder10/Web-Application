@@ -12,8 +12,9 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 const skip = (src) => !/node_modules|PROMPT\.md$|README\.md$/.test(src);
 
-fs.rmSync(dist, { recursive: true, force: true });
+// clean dist/ but keep .vercel (the CLI link to the kritarth-webdev-lab project)
 fs.mkdirSync(dist, { recursive: true });
+for (const f of fs.readdirSync(dist)) if (f !== '.vercel') fs.rmSync(path.join(dist, f), { recursive: true, force: true });
 
 fs.cpSync(path.join(root, 'portal'), dist, { recursive: true, filter: skip });
 for (const dir of ['exp1', 'exp2', 'exp3', 'exp4']) {
