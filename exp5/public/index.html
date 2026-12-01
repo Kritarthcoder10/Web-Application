@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="LibraryDesk — a CRUD book manager built with Node.js, Express.js and MongoDB." />
+  <title>LibraryDesk — Book Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="lab-bar">
+    <div class="wrap lab-row">
+      <span><strong>Kritarth Sharma</strong><span class="sep">|</span>B.Tech CSE, JECRC University</span>
+      <span class="lab-exp">Experiment 5 · CRUD App with Node.js, Express.js &amp; MongoDB</span>
+    </div>
+  </div>
+
+  <header class="top wrap">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">📖</span>
+      <div>
+        <h1>LibraryDesk</h1>
+        <p class="muted">Manage the department library — every action is a real HTTP request to Express + MongoDB.</p>
+      </div>
+    </div>
+    <span class="status" data-status>Checking API…</span>
+  </header>
+
+  <main class="wrap">
+    <!-- Summary chips (GET /api/books/summary) -->
+    <section class="chips" aria-label="Library summary">
+      <div class="chip-card"><strong data-sum-books>–</strong><span>Book titles</span></div>
+      <div class="chip-card"><strong data-sum-copies>–</strong><span>Total copies</span></div>
+      <div class="chip-card"><strong data-sum-cats>–</strong><span>Categories used</span></div>
+    </section>
+
+    <div class="layout">
+      <!-- ===== Create / Update form ===== -->
+      <section class="card form-card" aria-labelledby="form-title">
+        <div class="card-head">
+          <h2 id="form-title" data-form-title>Add a book</h2>
+          <span class="method" data-form-method>POST</span>
+        </div>
+        <form data-form novalidate>
+          <div class="field">
+            <label for="title">Title *</label>
+            <input id="title" name="title" maxlength="150" />
+            <p class="err" data-err="title"></p>
+          </div>
+          <div class="field">
+            <label for="author">Author *</label>
+            <input id="author" name="author" maxlength="100" />
+            <p class="err" data-err="author"></p>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="category">Category *</label>
+              <select id="category" name="category" data-category-select><option value="">Choose…</option></select>
+              <p class="err" data-err="category"></p>
+            </div>
+            <div class="field">
+              <label for="year">Year</label>
+              <input id="year" name="year" type="number" inputmode="numeric" placeholder="2024" />
+              <p class="err" data-err="year"></p>
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="copies">Copies</label>
+              <input id="copies" name="copies" type="number" min="0" value="1" />
+              <p class="err" data-err="copies"></p>
+            </div>
+            <div class="field">
+              <label for="shelf">Shelf</label>
+              <input id="shelf" name="shelf" placeholder="A-12" maxlength="5" />
+              <p class="err" data-err="shelf"></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="isbn">ISBN <span class="muted">(10 or 13 digits, optional)</span></label>
+            <input id="isbn" name="isbn" inputmode="numeric" maxlength="13" />
+            <p class="err" data-err="isbn"></p>
+          </div>
+          <p class="form-msg" data-form-msg role="alert"></p>
+          <div class="actions">
+            <button class="btn btn-primary" type="submit" data-submit>Add book</button>
+            <button class="btn btn-ghost" type="button" data-cancel hidden>Cancel edit</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ===== Read: list with search / filter / sort / pagination ===== -->
+      <section class="card list-card" aria-labelledby="list-title">
+        <div class="card-head">
+          <h2 id="list-title">Books</h2>
+          <span class="method get">GET</span>
+        </div>
+        <div class="toolbar">
+          <input type="search" placeholder="Search title, author or ISBN…" data-search aria-label="Search books" />
+          <select data-filter-category aria-label="Filter by category"><option value="">All categories</option></select>
+          <select data-sort aria-label="Sort books">
+            <option value="newest">Newest first</option>
+            <option value="title">Title A–Z</option>
+            <option value="author">Author A–Z</option>
+            <option value="year">Year (newest)</option>
+            <option value="oldest">Oldest added</option>
+          </select>
+        </div>
+        <ul class="books" data-list aria-live="polite"></ul>
+        <p class="empty" data-empty hidden>No books match. Try another search or add a new book.</p>
+        <div class="pager">
+          <button class="btn btn-ghost sm" data-prev>← Prev</button>
+          <span class="muted" data-page-info>Page 1 of 1</span>
+          <button class="btn btn-ghost sm" data-next>Next →</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===== Request log: shows the HTTP calls behind each button ===== -->
+    <section class="card log-card" aria-labelledby="log-title">
+      <div class="card-head">
+        <h2 id="log-title">HTTP request log</h2>
+        <span class="muted small">latest first</span>
+      </div>
+      <ol class="log" data-log></ol>
+    </section>
+  </main>
+
+  <footer class="foot wrap">
+    LibraryDesk · Designed &amp; developed by <strong>Kritarth Sharma</strong> · Web Development using AI Lab, Experiment 5
+  </footer>
+
+  <div class="toast-area" data-toasts aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
