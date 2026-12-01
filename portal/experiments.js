@@ -1,0 +1,57 @@
+// Data for the lab portal — one entry per experiment.
+// kind: "static" (served from this site), "server" (own Render service), "docs" (repository / write-up)
+const GH = 'https://github.com/Kritarthcoder10/Web-Application/tree/main';
+
+window.EXPERIMENTS = [
+  { n: 1, title: 'Personal Portfolio', name: 'Kritarth Sharma — Portfolio', group: 'frontend', kind: 'static',
+    url: '/exp1/', tags: ['HTML5', 'CSS3', 'Responsive'],
+    about: 'A responsive one-page portfolio: hero, work (CraveBite and more), about, skills and contact, built with only HTML and CSS.' },
+  { n: 2, title: 'Startup Landing Page', name: 'CodeNest', group: 'frontend', kind: 'static',
+    url: '/exp2/', tags: ['Bootstrap 5.3', 'Grid', 'Components'],
+    about: 'A landing page for an interview-prep startup: navbar, hero, features, pricing, reviews carousel, FAQ accordion and a sign-up modal using Bootstrap.' },
+  { n: 3, title: 'DOM Manipulation', name: 'StudyDesk', group: 'frontend', kind: 'static',
+    url: '/exp3/', tags: ['JavaScript', 'DOM', 'localStorage'],
+    about: 'An interactive study planner: add, edit, delete, search and filter tasks by subject, a progress bar and a focus timer, all with plain DOM APIs.' },
+  { n: 4, title: 'Multi-page Website + Forms', name: 'ByteClub', group: 'frontend', kind: 'static',
+    url: '/exp4/', tags: ['Multi-page', 'Forms', 'Validation'],
+    about: 'A coding club site with several pages, a responsive menu and forms with full client-side validation and helpful error messages.' },
+  { n: 5, title: 'CRUD Application', name: 'LibraryDesk', group: 'backend', kind: 'server',
+    url: 'https://librarydesk-kritarth.onrender.com', tags: ['Node.js', 'Express', 'MongoDB'],
+    about: 'A book manager: create, read, update and delete books through a REST API stored in MongoDB, with search, filters and sorting.' },
+  { n: 6, title: 'Authentication & Roles', name: 'CampusBoard', group: 'backend', kind: 'server',
+    url: 'https://campusboard-kritarth.onrender.com', tags: ['bcrypt', 'JWT', 'RBAC'],
+    about: 'Sign up and log in with hashed passwords and JWT. Students read notices; admins post notices and manage users.' },
+  { n: 7, title: 'REST API + Docs', name: 'PlacementHub API', group: 'backend', kind: 'server',
+    url: 'https://placementhub-kritarth.onrender.com', tags: ['REST', 'OpenAPI', 'Postman'],
+    about: 'A placement drives API with validation, filters and pagination, Swagger UI documentation and a Postman / Newman collection.' },
+  { n: 8, title: 'Debugging & Optimization', name: 'Student Management System', group: 'backend', kind: 'server',
+    url: 'https://sms-kritarth.onrender.com', tags: ['MongoDB', 'Indexes', 'node:test'],
+    about: 'Eight real bugs found and fixed with AI help, each guarded by a test; queries sped up with indexes, lean() and aggregation.' },
+  { n: 9, title: 'AI Text Generation', name: 'StudyMate AI', group: 'ai', kind: 'server',
+    url: 'https://studymate-kritarth.onrender.com', tags: ['Gemini', 'OpenAI', 'Prompting'],
+    about: 'Explain, summarise, quiz, make flashcards or fix grammar with Gemini / OpenAI. Keys stay on the server; demo mode without a key.' },
+  { n: 10, title: 'AI Chatbot', name: 'JU Assist (unofficial)', group: 'ai', kind: 'server',
+    url: 'https://juassist-kritarth.onrender.com', tags: ['Chatbot', 'Knowledge base', 'Gen AI'],
+    about: 'A helpdesk chatbot that answers JECRC University questions from a sourced knowledge base. A student lab project, not official.' },
+  { n: 11, title: 'AI Content Generator', name: 'PostCraft', group: 'ai', kind: 'server',
+    url: 'https://postcraft-kritarth.onrender.com', tags: ['Blogs', 'Emails', 'Social posts'],
+    about: 'Generates blog posts, emails and social media captions with tone and length controls, copy and download.' },
+  { n: 12, title: 'AI Image Generation', name: 'PixelMuse', group: 'ai', kind: 'server',
+    url: 'https://pixelmuse-kritarth.onrender.com', tags: ['Text-to-image', 'Vision', 'Gallery'],
+    about: 'Turns a prompt into an image in different styles and sizes, and writes captions for uploaded images with Gemini vision.' },
+  { n: 13, title: 'Deployment & Version Control', name: 'GitHub + Vercel + Render', group: 'ship', kind: 'docs',
+    url: 'https://github.com/Kritarthcoder10/Web-Application', tags: ['Git', 'GitHub Actions', 'Vercel', 'Render'],
+    about: 'This whole lab in one Git repository with CI. Static pages are deployed on Vercel and every server app on Render.',
+    source: `${GH}/exp13` },
+  { n: 14, title: 'Testing, Security & Performance', name: 'QA Report — CampusBoard', group: 'ship', kind: 'static',
+    url: '/exp14/', tags: ['OWASP', 'Lighthouse', '29 tests'],
+    about: 'Unit, API and security tests on Exp 6. Five security issues found and fixed (24/29 → 29/29), with Lighthouse scores before and after.' },
+  { n: 15, title: 'Complete AI Full-Stack App', name: 'StudyHub AI', group: 'ai', kind: 'server', star: true,
+    url: 'https://studyhub-kritarth.onrender.com', tags: ['SPA', 'MongoDB Atlas', 'JWT', 'Gemini'],
+    about: 'Everything together: save class notes and turn them into summaries, quizzes and flashcards with AI. Login, admin panel, cloud database.' },
+];
+
+window.GROUPS = [
+  ['all', 'All 15'], ['frontend', 'Frontend'], ['backend', 'Backend'], ['ai', 'Generative AI'], ['ship', 'Deploy & Test'],
+];
+window.GH = GH;

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Web Dev using AI Lab — Kritarth Sharma</title>
+  <meta name="description" content="All 15 experiments of the Web Development using AI lab by Kritarth Sharma, B.Tech CSE, JECRC University — live in one place." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/portal.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%AA%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <div class="lab-bar">
+    <div class="wrap lab-row">
+      <span><strong>Kritarth Sharma</strong><span class="sep">|</span>B.Tech CSE, JECRC University</span>
+      <span>Web Development using AI Lab · 2026-27</span>
+    </div>
+  </div>
+
+  <header class="hero wrap">
+    <div class="hero-text">
+      <span class="pill">🧪 Lab portal</span>
+      <h1>15 experiments.<br /><span>One place.</span></h1>
+      <p class="lead">Every experiment of my <strong>Web Development using AI</strong> lab, from a plain HTML portfolio to a
+        full-stack AI app. Each one is deployed, so you can open it and try it.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://studyhub-kritarth.onrender.com" target="_blank" rel="noopener">Open the final project ↗</a>
+        <a class="btn btn-ghost" href="https://github.com/Kritarthcoder10/Web-Application" target="_blank" rel="noopener">Source on GitHub</a>
+      </div>
+    </div>
+    <ul class="hero-stats" aria-label="Lab summary">
+      <li><strong>15</strong><span>experiments</span></li>
+      <li><strong data-live-count>–</strong><span>servers online</span></li>
+      <li><strong>5</strong><span>AI apps</span></li>
+      <li><strong>2</strong><span>clouds: Vercel + Render</span></li>
+    </ul>
+  </header>
+
+  <main class="wrap" id="main">
+    <div class="toolbar">
+      <div class="chips" role="tablist" aria-label="Filter experiments" data-chips></div>
+      <button class="btn btn-ghost sm" data-wake title="Free servers sleep when idle; this wakes them all">⏰ Wake all servers</button>
+    </div>
+    <p class="note">Server apps run on Render's free plan and sleep when idle. The first visit can take about 50 seconds; the status dot turns green when a server is ready.</p>
+
+    <section class="grid" data-grid aria-live="polite"></section>
+  </main>
+
+  <footer class="foot wrap">
+    Designed &amp; developed by <strong>Kritarth Sharma</strong> · Frontend on Vercel, servers on Render, data in MongoDB Atlas ·
+    <a href="https://github.com/Kritarthcoder10/Web-Application" target="_blank" rel="noopener">GitHub</a>
+  </footer>
+
+  <template id="t-card">
+    <article class="card">
+      <a class="thumb" target="_blank" rel="noopener">
+        <img alt="" loading="lazy" width="640" height="400" />
+        <span class="badge"></span>
+      </a>
+      <div class="body">
+        <div class="meta"><span class="num"></span><span class="status" data-status><i></i><b></b></span></div>
+        <h2></h2>
+        <p class="name"></p>
+        <p class="about"></p>
+        <ul class="tags"></ul>
+        <div class="links"><a class="open" target="_blank" rel="noopener"></a><a class="src" target="_blank" rel="noopener">Code</a></div>
+      </div>
+    </article>
+  </template>
+
+  <script src="/experiments.js"></script>
+  <script src="/portal.js"></script>
+</body>
+</html>

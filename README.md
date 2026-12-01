@@ -7,11 +7,24 @@ experiment number.
 
 ## Live
 
-| What | Where |
-|---|---|
-| Lab portal (Exp 1–4, static) | https://kritarth-webdev-lab.vercel.app |
-| Exp 12 PixelMuse (Node.js + AI) | https://pixelmuse-kritarth.onrender.com |
-| Exp 15 StudyHub AI (full stack + AI) | https://studyhub-kritarth.onrender.com |
+**Lab portal — all 15 experiments in one place: https://kritarth-webdev-lab.vercel.app**
+
+| Exp | App | Live |
+|---|---|---|
+| 1–4, 14 | Static pages (portfolio, CodeNest, StudyDesk, ByteClub, QA report) | Vercel — linked from the portal |
+| 5 | LibraryDesk | https://librarydesk-kritarth.onrender.com |
+| 6 | CampusBoard | https://campusboard-kritarth.onrender.com |
+| 7 | PlacementHub API | https://placementhub-kritarth.onrender.com |
+| 8 | Student Management | https://sms-kritarth.onrender.com |
+| 9 | StudyMate AI | https://studymate-kritarth.onrender.com |
+| 10 | JU Assist (unofficial) | https://juassist-kritarth.onrender.com |
+| 11 | PostCraft | https://postcraft-kritarth.onrender.com |
+| 12 | PixelMuse | https://pixelmuse-kritarth.onrender.com |
+| 15 | StudyHub AI | https://studyhub-kritarth.onrender.com |
+
+Render free services sleep when idle — the first visit can take ~50 s. Exp 5–8 and 15 share one
+MongoDB Atlas cluster, each in its own database. The portal source is in `portal/`
+(`node scripts/build-static.mjs` builds `dist/`).
 
 ## Experiments
 
